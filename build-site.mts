@@ -2,7 +2,7 @@
 // Copies site/ as is, then generates the subpages from the copy in content/
 // and Diana's verbatim service lists in site/services.html.
 // Run: node --experimental-strip-types build-site.mts
-import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, readdirSync } from 'node:fs';
 import { VALUES } from './content/values.ts';
 import { FAQ } from './content/faq.ts';
 
@@ -17,6 +17,11 @@ for (const f of ['site.css', 'pages.css', 'n30.css']) {
   const p = `${OUT}/assets/${f}`;
   writeFileSync(p, readFileSync(p, 'utf8').replaceAll('Newsreader,', 'QuestaGrandeLight,Newsreader,').replaceAll("'Bodoni Moda'", "QuestaGrandeLight,'Bodoni Moda'"));
 }
+// link preview image for Slack, texts, email and social (1200 x 630, stored as base64 text in brand/og/)
+// SITE is the address previews load the image from; switch it to https://novo-time.com at launch
+const SITE = 'https://novotime-site.vercel.app';
+writeFileSync(`${OUT}/assets/og.png`, Buffer.from(readdirSync('brand/og').sort().map(f => readFileSync(`brand/og/${f}`, 'utf8')).join('').replace(/\s+/g, ''), 'base64'));
+const og = (title: string, desc: string) => `<meta property="og:type" content="website"><meta property="og:site_name" content="NovoTime"><meta property="og:title" content="${title}">${desc ? `<meta property="og:description" content="${desc}">` : ''}<meta property="og:image" content="${SITE}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="NovoTime. Independent by design. Personal by nature."><meta name="twitter:card" content="summary_large_image">`;
 // Diana spells it advisor everywhere; the legal disclosure keeps its regulatory wording
 const advisor = (s: string) => s.split(/(<p class="disc">[\s\S]*?<\/p>)/).map(p => p.startsWith('<p class="disc">') ? p : p.replace(/([Aa])dviser/g, '$1dvisor')).join('');
 const write = (f: string, s: string) => writeFileSync(`${OUT}/${f}`, advisor(s));
@@ -68,7 +73,7 @@ const DISC = svcSrc.match(/<p class="disc">[\s\S]*?<\/p>/)![0];
 function page(title: string, on: string, body: string, p = '', desc = '', hdr = 'dark') {
   const nav = [['s', 'services.html', 'Services'], ['a', 'about.html', 'About'], ['c', 'contact.html', 'Contact Us']]
     .map(([k, h, t]) => `<a href="${p}${h}"${k === on ? ' class="on"' : ''}>${t}</a>`).join('');
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | NovoTime</title>${desc ? `<meta name="description" content="${desc}">` : ''}
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | NovoTime</title>${desc ? `<meta name="description" content="${desc}">` : ''}${og(`${title} | NovoTime`, desc)}
 <link rel="icon" href="${p}assets/nt-mark.svg">${FONTS}<link rel="stylesheet" href="${p}assets/site.css"><link rel="stylesheet" href="${p}assets/pages.css"><link rel="stylesheet" href="${p}assets/n30.css"></head><body class="sub">
 <header class="top ${hdr}"><a class="lk" href="${p}index.html"><img src="${p}assets/nt-mark.svg" alt=""><span>NovoTime</span></a><nav class="main">${nav}</nav></header>
 ${body}
@@ -171,7 +176,7 @@ let idx = wording(read('index.html')).replaceAll('href="founder.html"', 'href="a
   .replace('<h1>Your financial life,<br><em>brought together.</em></h1>', '<h1>Your financial life,<br><em>brought together</em><br>by one team, fully on your side.</h1>')
   .replace('One team with nothing to sell, so you have more time and peace of mind for what matters to you.', 'So you have more time and peace of mind for what matters most.')
   .replace('Let&rsquo;s make room<br>for', 'Let&rsquo;s make time<br>for')
-  .replace('</title>', '</title><meta name="description" content="NovoTime is an independent family office in Omaha. One team that handles the financial administration, tax coordination and paperwork behind your family, with nothing to sell.">')
+  .replace('</title>', '</title><meta name="description" content="NovoTime is an independent family office in Omaha. One team that handles the financial administration, tax coordination and paperwork behind your family, with nothing to sell.">' + og('NovoTime | Independent by design. Personal by nature.', 'NovoTime is an independent family office in Omaha. One team that handles the financial administration, tax coordination and paperwork behind your family, with nothing to sell.'))
   .replace('<link rel="stylesheet" href="assets/site.css">', '<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/pages.css"><link rel="stylesheet" href="assets/n30.css"><style>.squares{max-width:none;column-gap:120px}</style>')
   .replace('family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope', 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Manrope')
   .replace('True wealth is rarely defined by the numbers on a statement.', 'What matters most never shows up on a statement.')
