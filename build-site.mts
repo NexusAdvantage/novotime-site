@@ -65,7 +65,22 @@ const svcSrc = wording(read('services.html'));
 const SLUGS = ['financial-administration', 'tax-and-compliance', 'risk-and-insurance', 'investment-coordination', 'estate-and-legal',
   'documents-and-information', 'governance-and-philanthropy', 'next-generation-education', 'travel-and-property'];
 const blocks = [...svcSrc.matchAll(/<h3>(.*?)<\/h3><p class="g">(.*?)<\/p><\/div><ul>(.*?)<\/ul>/g)];
-const SV = SLUGS.map((slug, k) => ({ slug, name: blocks[k][1], tag: TAGLINES[k], items: [...blocks[k][3].matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]) }));
+// 12/1: Diana's description from her Client Services Checklist goes above each list; short is the one line blurb on the homepage panel
+const DESC = [
+  'A complete set of books maintained in QuickBooks, with NovoTime serving as your family&rsquo;s controller and delivering financial reports to you on a regular schedule. Our accounting extends to real estate, with each property and holding entity tracked separately and rolled up into one consolidated view. Books stay current all year round and bills are paid on time, which makes informed decisions possible and lays the foundation for effective tax planning.',
+  'Your family&rsquo;s tax planning is never an afterthought. Everything your CPA needs arrives complete, organized, and on time. We identify potential tax opportunities, convene regular tax meetings between our accounting team and your CPA, and review the returns independently before they are filed.',
+  'The administrative burden of managing your insurance policies sits with us. Every policy, renewal, and claim is tracked in one place and reviewed on a regular schedule alongside your independent insurance professionals. Every purchase or sale of an asset triggers a corresponding update to coverage, so nothing gets missed.',
+  'Consolidated reporting drawn from multiple sources, with the big picture coordinated across all of them. Your investment advisors stay well informed, as needed, on cash flow, capital calls, and holdings outside their purview, so their decisions account for your family&rsquo;s full position. The administrative weight around your investments, from paperwork to deadlines, sits with us rather than you.',
+  'Coordination with your external legal counsel runs all year round, as matters require attention. Formation and trust paperwork is coordinated, communication with your attorneys is kept efficient, and tax and legal planning work in tandem. When something in your family&rsquo;s affairs may call for a legal change, we do not simply flag it; we make certain it is executed.',
+  'One secure repository, so the document you need is at your fingertips rather than at the end of a hunt. Whatever tomorrow brings, every login, policy, and entity contact is already in one place: peace of mind for you, and a clear path for whoever needs it next.',
+  'Your family decides what matters; the machinery of acting on it sits with us, alongside your external philanthropic, tax, legal, and investment advisors.',
+  'Financial literacy is built around your family, at a pace, depth, and level of formality that suits each person.',
+  'The coordination behind your homes and travel sits with us and the professionals who handle them, with vendors vetted and invoices reviewed, so convenience never quietly becomes expensive.'];
+const SHORT = ['Books kept current all year and bills paid on time, with NovoTime as your family&rsquo;s controller.', 'Everything your CPA needs arrives complete, organized, and on time.',
+  'Every policy, renewal, and claim tracked in one place and reviewed on a regular schedule.', 'One consolidated picture of your investments, with the paperwork and deadlines handled by us.',
+  'When something calls for a legal change, we make certain it is executed.', 'One secure repository, so the document you need is always at your fingertips.',
+  'Your family decides what matters; the machinery of acting on it sits with us.', 'Financial literacy built around your family, at a pace that suits each person.', 'Vendors vetted and invoices reviewed, so convenience never quietly becomes expensive.'];
+const SV = SLUGS.map((slug, k) => ({ slug, name: blocks[k][1], tag: TAGLINES[k], desc: DESC[k], short: SHORT[k], items: [...blocks[k][3].matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]) }));
 
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">';
 const DISC = svcSrc.match(/<p class="disc">[\s\S]*?<\/p>/)![0];
@@ -74,7 +89,7 @@ function page(title: string, on: string, body: string, p = '', desc = '', hdr = 
   const nav = [['s', 'services.html', 'Services'], ['a', 'about.html', 'About'], ['c', 'contact.html', 'Contact Us']]
     .map(([k, h, t]) => `<a href="${p}${h}"${k === on ? ' class="on"' : ''}>${t}</a>`).join('');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | NovoTime</title>${desc ? `<meta name="description" content="${desc}">` : ''}${og(`${title} | NovoTime`, desc)}
-<link rel="icon" href="${p}assets/nt-mark.svg">${FONTS}<link rel="stylesheet" href="${p}assets/site.css"><link rel="stylesheet" href="${p}assets/pages.css"><link rel="stylesheet" href="${p}assets/n30.css"></head><body class="sub">
+<link rel="icon" href="${p}assets/nt-mark.svg">${FONTS}<link rel="stylesheet" href="${p}assets/site.css"><link rel="stylesheet" href="${p}assets/pages.css"><link rel="stylesheet" href="${p}assets/n30.css"><link rel="stylesheet" href="${p}assets/n1201.css"></head><body class="sub">
 <header class="top ${hdr}"><a class="lk" href="${p}index.html"><img src="${p}assets/nt-mark.svg" alt=""><span>NovoTime</span></a><nav class="main">${nav}</nav></header>
 ${body}
 <footer><div class="w"><div class="cols"><div><a class="lk" href="${p}index.html"><img src="${p}assets/nt-mark.svg" alt=""><span>NovoTime</span></a><p class="tag">Independent by design. Personal by nature.</p></div>
@@ -88,8 +103,8 @@ const phead = (h1: string, lt = false) => `<section class="phead${lt ? ' lt' : '
 const faq = (items: any[]) => items.map(q => `<details class="qa reveal"><summary>${E(q.q)}</summary><p>${E(q.a)}</p></details>`).join('');
 
 // services: one page, a grid of the nine services; opening one shows what is included in a panel under its row (Diana 11/30)
-const sitems = SV.map((s, k) => `<button type="button" class="sc reveal" id="${s.slug}" data-d="${(k % 3) * 100}" aria-expanded="false" aria-controls="p-${s.slug}"><span class="t">${s.name}</span><span class="g">${s.tag}</span><span class="n">${s.items.length} services included</span></button>` +
-  `<div class="sp" id="p-${s.slug}" hidden><div class="spi"><ul>${s.items.map(t => `<li>${t}</li>`).join('')}</ul><a class="link light" href="contact.html">Talk with us about ${s.name}</a></div></div>`).join('');
+const sitems = SV.map((s, k) => `<button type="button" class="sc reveal" id="${s.slug}" data-d="${(k % 3) * 100}" aria-expanded="false" aria-controls="p-${s.slug}"><span class="t">${s.name}</span><span class="g">${s.tag}</span></button>` +
+  `<div class="sp" id="p-${s.slug}" hidden><div class="spi"><p class="lead">${s.desc}</p><ul>${s.items.map(t => `<li>${t}</li>`).join('')}</ul></div></div>`).join('');
 const sopen = `<script>(function(){var cs=[].slice.call(document.querySelectorAll('.sc'));function show(c,go){cs.forEach(function(x){var on=x===c&&x.getAttribute('aria-expanded')!=='true';x.setAttribute('aria-expanded',on);x.classList.toggle('on',on);document.getElementById('p-'+x.id).hidden=!on});if(go&&c)c.scrollIntoView({behavior:'smooth',block:'start'})}cs.forEach(function(c){c.addEventListener('click',function(){show(c);if(c.classList.contains('on'))history.replaceState(null,'','#'+c.id)})});function hash(){var c=document.getElementById(location.hash.slice(1));if(c&&c.classList.contains('sc')){cs.forEach(function(x){x.setAttribute('aria-expanded','false')});show(c,true)}}addEventListener('hashchange',hash);if(location.hash)hash();else show(cs[0])})()</script>`;
 write('services.html', page('Our Services', 's', phead('Our Services') +
   `<section class="slist"><div class="w"><div class="sg">${sitems}</div></div></section>${sopen}` + cta(),
@@ -128,7 +143,7 @@ const ABOUT = {
   quote: 'Bring us the problems everyone else doesn’t want to deal with. That’s where we do our best work.',
 };
 const words = (t: string) => E(t).split(/(\s+)/).map(w => /^\s+$/.test(w) ? w : `<span>${w}</span>`).join('');
-const aboutHero = `<section class="phead ahero"><canvas id="c" data-v="flow" aria-hidden="true"></canvas><div class="w ahg"><div><p class="aeb">About NovoTime</p><h1>The Purpose Behind <em>NovoTime.</em></h1><p class="sub">We run the day-to-day, bring your advisors together, and make sure nothing falls through the cracks.</p></div><div class="tph"><div class="tph-in"><img src="assets/nt-mark.svg" alt=""><span>Team photo</span></div></div></div></section>`;
+const aboutHero = `<section class="phead ahero"><canvas id="c" data-v="flow" aria-hidden="true"></canvas><div class="w ahg"><div><p class="aeb">About NovoTime</p><h1>The Purpose Behind <em>NovoTime.</em></h1><p class="sub">We run the day-to-day, bring your advisors together, and make sure nothing falls through the cracks.</p></div></div></section>`;
 // the NovoTime mark drawn as a fine gold outline, used large and cropped as the page's graphic device
 const MP = ['M355 541 L175 541 Q105 541 105 471 L105 60 L655 570', 'M545 101 L725 101 Q795 101 795 171 L795 580 L255 70'];
 const mark = (id: string, cls: string) => `<svg class="bm ${cls}" viewBox="60 60 790 520" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86731E"/><stop offset="1" stop-color="#2C5F94"/></linearGradient>` +
@@ -138,11 +153,13 @@ const mark = (id: string, cls: string) => `<svg class="bm ${cls}" viewBox="60 60
 const story =
   `<div class="rflow"><section class="sa a-who"><div class="w"><h2 class="reveal">Who We Are</h2><div class="sb reveal"><p>${E(ABOUT.who)}</p></div><div class="roles">${ABOUT.roles.map((t, k) => `<div class="role reveal" data-d="${k * 120}"><div class="ra">${ROLE_SVG[k]}</div><p>${t}</p></div>`).join('')}</div></div></section>` +
   `<section class="sa a-story"><div class="w"><h2 class="reveal">How NovoTime Began: A Note from Our Founder</h2>` +
-  `<div class="stg"><div class="chs">${[[0, 3], [3, 5]].map(([a, b], k) => `<div class="ch reveal"><p class="pq">${E(ABOUT.quotes[k])}</p><div class="chb">${ABOUT.story.slice(a, b).map(t => `<p>${E(t)}</p>`).join('')}</div></div>`).join('')}</div><div class="fcol"><div class="dph reveal"><div class="fdp-in"><img src="assets/nt-mark.svg" alt=""><span>Photo of Diana</span></div></div>` +
+  `<div class="stg"><div class="chs">${[[0, 3], [3, 5]].map(([a, b], k) => `<div class="ch reveal"><p class="pq">${E(ABOUT.quotes[k])}</p><div class="chb">${ABOUT.story.slice(a, b).map(t => `<p>${E(t)}</p>`).join('')}</div></div>`).join('')}<p class="dsig reveal">Diana</p></div><div class="fcol"><div class="dph reveal"><div class="fdp-in"><img src="assets/nt-mark.svg" alt=""><span>Photo of Diana</span></div></div>` +
   `<div class="fd fd2 reveal"><div class="fdr"><p class="nm">Diana V. Novoselska</p><p class="rl">Founder, NovoTime</p>` +
   `<div class="cvg"><div class="cv" style="grid-column:1/-1"><h3>${icon('cap')}Education</h3><ul>${ABOUT.edu.map(([a, b]) => `<li><b>${E(a)}</b><span>${E(b)}</span></li>`).join('')}</ul></div></div></div></div></div></div></div></section>` +
-  `</div><div class="flow"><section class="sa s-3"><div class="w"><h2 class="reveal">Why We&rsquo;re <em>Different</em></h2><div class="sb reveal">${ABOUT.different.map(t => `<p>${E(t)}</p>`).join('')}</div></div></section>` +
-  `<section class="sa a-name"><div class="w"><h2 class="reveal">What Our Name Means</h2><div class="sb reveal"><p>${ABOUT.name}</p></div></div></section>`;
+  // 12/1: Why We're Different and What Our Name Means side by side on navy, team photo below
+  `</div><section class="sa a-pair"><div class="w"><div class="pair"><div class="pc reveal"><h2>Why We&rsquo;re <em>Different</em></h2><div class="sb">${ABOUT.different.map(t => `<p>${E(t)}</p>`).join('')}</div></div>` +
+  `<div class="pc reveal" data-d="120"><h2>What Our Name <em>Means</em></h2><div class="sb"><p>${ABOUT.name}</p></div></div></div>` +
+  `<div class="tph tph2 reveal"><div class="tph-in"><img src="assets/nt-mark.svg" alt=""><span>Team photo</span></div></div></div></section>`;
 const vals = VALUES.map((v: any) => `<div class="v reveal"><h3>${v.title}</h3><p>${E(v.lines[0])} ${E(v.lines[1])}</p></div>`).join('');
 const closing = `<section class="sa a-close"><div class="w"><p class="zr reveal">${E(ABOUT.zeroes)}</p><div class="close"><p class="q">${words(ABOUT.quote)}</p></div></div></section>`;
 const aboutFx = `<script>(function(){const q=document.querySelectorAll('.close .q span');if(matchMedia('(prefers-reduced-motion: reduce)').matches){q.forEach(s=>s.classList.add('on'));return}
@@ -150,7 +167,7 @@ let t=0;function u(){t=0;const vh=innerHeight;if(q.length){const r=q[0].parentNo
 addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(u)},{passive:true});u()})()</script>`;
 const ribbon = '';
 write('about.html', page('About', 'a', aboutHero + story +
-  `<section class="vals"><div class="w"><h2 class="reveal">What We <em>Stand On</em></h2><div class="vlist">${vals}</div></div></section></div>` + closing + cta('', 'Start a conversation') + aboutFx + ribbon + roleCss,
+  `<section class="vals"><div class="w"><h2 class="reveal">What We <em>Stand On</em></h2><div class="vlist">${vals}</div></div></section>` + closing + cta('', 'Start a conversation') + aboutFx + ribbon + roleCss,
   '', 'NovoTime is an independent team in Omaha that runs the day-to-day of your financial life and brings your advisors together.'));
 write('founder.html', '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=about.html"><link rel="canonical" href="about.html"><title>About | NovoTime</title></head><body><a href="about.html">About NovoTime</a></body></html>\n');
 
@@ -182,11 +199,15 @@ let idx = wording(read('index.html')).replaceAll('href="founder.html"', 'href="a
   .replace('True wealth is rarely defined by the numbers on a statement.', 'What matters most never shows up on a statement.')
   .replace('It is reflected in the time you reclaim, the peace of mind you gain, the legacy you build, and the freedom to direct your attention to what matters most. That is what NovoTime is built to protect.', 'It shows up in the time you get back, the peace of mind you gain, and the freedom to focus on what matters to you. That is what NovoTime is built to protect.');
 SV.forEach(s => { idx = idx.replace(new RegExp(`(<span class="t">${s.name}</span><span class="g">)[^<]*(</span>)`), `$1${s.tag}$2`); });
+// 12/1: every service starts closed; one click shows a one line blurb, a second click opens that service on the services page
 SV.forEach((s, k) => {
   const a = `<div class="pane${k === 0 ? ' on' : ''}" id="sp${k}" role="tabpanel">`;
-  const j = idx.indexOf(a); const e = idx.indexOf('</ul>', j) + 5;
-  idx = idx.slice(0, e) + `<a class="link light more" href="services.html#${s.slug}">View ${s.name}</a>` + idx.slice(e);
+  const j = idx.indexOf(a); const u = idx.indexOf('<ul>', j); const e = idx.indexOf('</ul>', j) + 5;
+  idx = idx.slice(0, j) + `<div class="pane" id="sp${k}" role="tabpanel">` + idx.slice(j + a.length, u) + `<p class="pb">${s.short}</p><a class="link light more" href="services.html#${s.slug}">View ${s.name}</a>` + idx.slice(e);
+  idx = idx.replace(new RegExp(`<button type="button" class="pick( on)?" role="tab" aria-selected="(true|false)" aria-controls="sp${k}" data-i="${k}">`), `<button type="button" class="pick" role="tab" aria-selected="false" aria-controls="sp${k}" data-i="${k}" data-href="services.html#${s.slug}">`);
 });
+idx = idx.replace(/<script>\(function\(\)\{var w=document\.querySelector\("\.svcpick"\)[\s\S]*?<\/script>/, '<script>(function(){var w=document.querySelector(".svcpick"),pn=document.querySelector(".svcpanel");if(!w)return;var bs=[].slice.call(w.querySelectorAll(".pick")),ps=[].slice.call(pn.querySelectorAll(".pane")),mq=matchMedia("(max-width:760px)"),cur=-1;function place(b){if(mq.matches&&b){b.after(pn)}else if(pn.previousElementSibling!==w){w.after(pn)}}function go(i){cur=i;bs.forEach(function(b,k){b.classList.toggle("on",k==i);b.setAttribute("aria-selected",k==i)});ps.forEach(function(p,k){p.classList.toggle("on",k==i)});pn.hidden=i<0;place(bs[i])}bs.forEach(function(b,i){b.addEventListener("click",function(){if(cur===i){location.href=b.getAttribute("data-href")}else{go(i)}})});mq.addEventListener("change",function(){go(cur)});go(-1)})();</script>')
+  .replace('<link rel="stylesheet" href="assets/n30.css">', '<link rel="stylesheet" href="assets/n30.css"><link rel="stylesheet" href="assets/n1201.css">');
 const DOTS = `<section class="dots"><div class="w"><h2 class="reveal">Every Dot, <em>Connected.</em></h2><div class="stage"></div><p class="after reveal">Your CPA, attorney, insurance agent, banker, and investment advisor each do their own job well. NovoTime runs the day-to-day of your financial life and connects all of them around you, so nothing falls through the cracks.</p></div></section>`;
 writeFileSync(`${OUT}/assets/dots.js`, readFileSync(`${OUT}/assets/dots.js`, 'utf8').replace("['CPA',", "['CPAs',"));
 idx = idx.replace('<section class="approach">', DOTS + '<section class="approach">').replace('</body>', '<script src="assets/dots.js"></script></body>');
