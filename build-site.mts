@@ -82,11 +82,12 @@ const cta = (p = '', btn = 'Contact us') => `<section class="cta"><div class="w"
 const phead = (h1: string, lt = false) => `<section class="phead${lt ? ' lt' : ''}"><canvas id="c" data-v="flow"${lt ? ' data-t="light"' : ''} aria-hidden="true"></canvas><div class="w"><h1>${h1}</h1></div></section>`;
 const faq = (items: any[]) => items.map(q => `<details class="qa reveal"><summary>${E(q.q)}</summary><p>${E(q.a)}</p></details>`).join('');
 
-// services: one page, each service opens to show what is included (Diana 11/30)
-const sitems = SV.map(s => `<details class="si reveal" id="${s.slug}"><summary><span class="t">${s.name}</span><span class="g">${s.tag}</span></summary><ul>${s.items.map(t => `<li>${t}</li>`).join('')}</ul></details>`).join('');
-const sopen = `<script>(function(){function o(){var h=location.hash.slice(1),d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'start'})}}addEventListener('hashchange',o);o()})()</script>`;
+// services: one page, a grid of the nine services; opening one shows what is included in a panel under its row (Diana 11/30)
+const sitems = SV.map((s, k) => `<button type="button" class="sc reveal" id="${s.slug}" data-d="${(k % 3) * 100}" aria-expanded="false" aria-controls="p-${s.slug}"><span class="t">${s.name}</span><span class="g">${s.tag}</span><span class="n">${s.items.length} services included</span></button>` +
+  `<div class="sp" id="p-${s.slug}" hidden><div class="spi"><ul>${s.items.map(t => `<li>${t}</li>`).join('')}</ul><a class="link light" href="contact.html">Talk with us about ${s.name}</a></div></div>`).join('');
+const sopen = `<script>(function(){var cs=[].slice.call(document.querySelectorAll('.sc'));function show(c,go){cs.forEach(function(x){var on=x===c&&x.getAttribute('aria-expanded')!=='true';x.setAttribute('aria-expanded',on);x.classList.toggle('on',on);document.getElementById('p-'+x.id).hidden=!on});if(go&&c)c.scrollIntoView({behavior:'smooth',block:'start'})}cs.forEach(function(c){c.addEventListener('click',function(){show(c);if(c.classList.contains('on'))history.replaceState(null,'','#'+c.id)})});function hash(){var c=document.getElementById(location.hash.slice(1));if(c&&c.classList.contains('sc')){cs.forEach(function(x){x.setAttribute('aria-expanded','false')});show(c,true)}}addEventListener('hashchange',hash);if(location.hash)hash();else show(cs[0])})()</script>`;
 write('services.html', page('Our Services', 's', phead('Our Services') +
-  `<section class="slist"><div class="w"><div class="sl">${sitems}</div></div></section>${sopen}` + cta(),
+  `<section class="slist"><div class="w"><div class="sg">${sitems}</div></div></section>${sopen}` + cta(),
   '', 'The nine services NovoTime provides to families, from financial administration to travel and property.'));
 // old service page addresses send visitors to their section of the services page
 mkdirSync(`${OUT}/services`, { recursive: true });
