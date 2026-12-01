@@ -1,0 +1,68 @@
+/* NovoTime 12/1 revisions from the review call, loaded last */
+
+/* homepage: the N from the logo returns on the right of the intro, whole and soft */
+.note::after{display:block;right:4%;width:min(340px,22vw);opacity:.09}
+@media (max-width:1240px){.note::after{opacity:.05}}
+@media (max-width:760px){.note::after{width:70vw;right:-8%;top:auto;bottom:24px;transform:none;opacity:.05}}
+
+/* homepage services: start closed, a round plus marks each one as clickable; open shows an arrow to the services page */
+.pick{padding-right:60px}
+.pick::after{content:"";position:absolute;right:0;top:24px;width:36px;height:36px;border:1px solid rgba(134,115,30,.45);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386731E' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/18px no-repeat;transition:background-color .3s,border-color .3s,transform .35s}
+.pick:hover::after{background-color:rgba(134,115,30,.1);border-color:var(--gold);transform:scale(1.06)}
+.pick.on::after{border-color:var(--gold);background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12h12M13 7l5 5-5 5'/%3E%3C/svg%3E") center/18px no-repeat}
+.svcpanel[hidden]{display:none}
+.svcpanel{min-height:0}
+.pane .pb{margin-top:14px;max-width:760px;font-size:19px;line-height:1.7;color:#C3CEDB}
+@media (max-width:760px){.pick{padding-right:52px}.pick::after{top:18px;width:32px;height:32px}.pane .pb{font-size:17px}}
+
+/* services page: Diana's checklist description above each list, no count line */
+.sc{min-height:0;padding-bottom:64px}
+.sc::after{bottom:30px}
+.sp .lead{max-width:920px;margin-bottom:30px;font-size:19px;line-height:1.75;color:#fff}
+@media (max-width:760px){.sp .lead{font-size:17px}}
+
+/* about: hero without the photo */
+.ahero .ahg{grid-template-columns:1fr}
+
+/* about: the founder story reads in Diana's own voice */
+.a-story .chb p{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:20px;line-height:1.8;color:var(--ink)}
+.a-story .chb{padding-left:28px;border-left:2px solid rgba(134,115,30,.45)}
+.a-story .ch .pq::before{content:"\201C";color:var(--gold)}
+.a-story .ch .pq::after{content:"\201D";color:var(--gold)}
+.dsig{margin-top:40px;padding-left:30px;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:40px;line-height:1;color:var(--gold)}
+@media (max-width:760px){.a-story .chb p{font-size:18px}.a-story .chb{padding-left:20px}.dsig{padding-left:22px;font-size:34px}}
+
+/* about: education much smaller */
+.fcol .cvg{margin-top:18px;padding-top:18px}
+.fcol .cv h3{font-size:11px;gap:8px}
+.fcol .cv h3 .ic{width:16px;height:16px}
+.fcol .cv ul{margin-top:12px}
+.fcol .cv ul::before{left:4px}
+.fcol .cv li{padding-left:22px}
+.fcol .cv li+li{margin-top:10px}
+.fcol .cv li::before{top:5px;width:9px;height:9px}
+.fcol .cv b{font-size:14.5px;line-height:1.35}
+.fcol .cv span{margin-top:2px;font-size:12.5px}
+
+/* about: Why We're Different and What Our Name Means side by side on navy, team photo below */
+.a-pair{background:linear-gradient(160deg,#002F5F 0%,#001F40 100%);padding:112px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:96px}
+.a-pair h2{color:#fff}
+.a-pair h2 em{color:var(--gold-l)}
+.a-pair .sb{margin-top:28px;max-width:none}
+.sub .a-pair .sb p{color:#C3CEDB}
+.a-pair .sb p em{font-style:italic;color:#fff}
+.a-pair .tph2{max-width:920px;margin:96px auto 0;aspect-ratio:16/9}
+@media (max-width:900px){.pair{grid-template-columns:1fr;row-gap:56px}.a-pair{padding:72px 0}.a-pair .tph2{margin-top:56px}}
+
+/* about: values and closing on white */
+.vals{background:#fff;color:var(--body)}
+.vals>svg.lines{display:none}
+.vals h2{color:var(--navy)}
+.vals h2 em{color:var(--gold)}
+.vals .vlist .v::before{background:var(--gold)}
+.vals .vlist .v{border-top-color:rgba(134,115,30,.25)}
+.vals .v h3{color:var(--navy)}
+.vals .v h3 em{color:var(--gold)}
+.sub .vals .v p{color:var(--body)}
+.a-close{background:#fff}
