@@ -43,6 +43,9 @@
 /* bullet: a small gold diamond */
 .sp li::before{content:"";position:absolute;left:2px;top:29px;width:7px;height:7px;background:var(--gold-l);transform:rotate(45deg)}
 .sp .link{margin-top:32px}
+/* homepage service panel: same gold diamond bullets */
+.pane li{position:relative;padding-left:28px}
+.pane li::before{content:"";position:absolute;left:2px;top:27px;width:7px;height:7px;background:var(--gold-l);transform:rotate(45deg)}
 @media (max-width:1100px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}.sc:last-of-type{grid-column:1/-1}}
 @media (max-width:760px){.sg{grid-template-columns:1fr;gap:14px}.sc{min-height:0;padding:30px 26px 28px}.sc::before{left:26px}.sc::after{right:26px;bottom:30px}.sp{margin-top:-14px}.spi{padding:32px 26px 36px}.sp ul{grid-template-columns:1fr}.sp li{font-size:16px}.sp li::before{top:28px}}
 /* 11/30: no cropped logo marks behind sections */
