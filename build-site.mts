@@ -2,7 +2,7 @@
 // Copies site/ as is, then generates the subpages from the copy in content/
 // and Diana's verbatim service lists in site/services.html.
 // Run: node --experimental-strip-types build-site.mts
-import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, readdirSync } from 'node:fs';
 import { VALUES } from './content/values.ts';
 import { FAQ } from './content/faq.ts';
 
@@ -17,10 +17,10 @@ for (const f of ['site.css', 'pages.css', 'n30.css']) {
   const p = `${OUT}/assets/${f}`;
   writeFileSync(p, readFileSync(p, 'utf8').replaceAll('Newsreader,', 'QuestaGrandeLight,Newsreader,').replaceAll("'Bodoni Moda'", "QuestaGrandeLight,'Bodoni Moda'"));
 }
-// link preview image for Slack, texts, email and social (1200 x 630, stored as base64 text in brand/)
+// link preview image for Slack, texts, email and social (1200 x 630, stored as base64 text in brand/og/)
 // SITE is the address previews load the image from; switch it to https://novo-time.com at launch
 const SITE = 'https://novotime-site.vercel.app';
-writeFileSync(`${OUT}/assets/og.png`, Buffer.from(readFileSync('brand/og.png.b64', 'utf8').replace(/\s+/g, ''), 'base64'));
+writeFileSync(`${OUT}/assets/og.png`, Buffer.from(readdirSync('brand/og').sort().map(f => readFileSync(`brand/og/${f}`, 'utf8')).join('').replace(/\s+/g, ''), 'base64'));
 const og = (title: string, desc: string) => `<meta property="og:type" content="website"><meta property="og:site_name" content="NovoTime"><meta property="og:title" content="${title}">${desc ? `<meta property="og:description" content="${desc}">` : ''}<meta property="og:image" content="${SITE}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="NovoTime. Independent by design. Personal by nature."><meta name="twitter:card" content="summary_large_image">`;
 // Diana spells it advisor everywhere; the legal disclosure keeps its regulatory wording
 const advisor = (s: string) => s.split(/(<p class="disc">[\s\S]*?<\/p>)/).map(p => p.startsWith('<p class="disc">') ? p : p.replace(/([Aa])dviser/g, '$1dvisor')).join('');
