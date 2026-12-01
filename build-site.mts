@@ -3,8 +3,6 @@
 // and Diana's verbatim service lists in site/services.html.
 // Run: node --experimental-strip-types build-site.mts
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
-import { SERVICE_DETAILS } from './content/serviceDetails.ts';
-import { SERVICES } from './content/services.ts';
 import { VALUES } from './content/values.ts';
 import { FAQ } from './content/faq.ts';
 
@@ -46,34 +44,25 @@ const IC: Record<string, string> = {
   search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
 };
 const icon = (k: string) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
-const SVC_IC: Record<string, string> = { 'financial-administration': 'book', 'tax-and-compliance': 'receipt', 'risk-and-insurance': 'shield', 'investment-coordination': 'chart',
-  'estate-and-legal': 'scale', 'documents-and-information': 'folder', 'governance-and-philanthropy': 'people', 'next-generation-education': 'cap', 'travel-and-property': 'plane' };
-const RULES: [RegExp, string][] = [[/password/i, 'key'], [/secure|cybersecurity/i, 'lock'], [/travel/i, 'plane'], [/vett/i, 'search'], [/invoice/i, 'receipt'],
-  [/property management|real estate/i, 'house'], [/one.on.one|group/i, 'people'], [/foundational/i, 'book'], [/education|lesson|age and experience/i, 'cap'],
-  [/bank/i, 'bank'], [/bill|budget/i, 'receipt'], [/reconcil/i, 'check'], [/book/i, 'book'], [/tax planning/i, 'calendar'], [/return/i, 'doc'],
-  [/charit|philanthrop/i, 'heart'], [/vehicle/i, 'building'], [/k.1|document|record|storage|inventory/i, 'folder'], [/claims|communication|carriers/i, 'chat'],
-  [/renewal|deadline/i, 'calendar'], [/insurance|coverage/i, 'shield'], [/advis[eo]r/i, 'people'], [/capital call|distribution|transfer|liquidity/i, 'arrows'],
-  [/report/i, 'chart'], [/beneficiar/i, 'person'], [/estate|counsel|legal/i, 'scale'], [/entity|business|trustee/i, 'building'],
-  [/meeting/i, 'calendar'], [/mission|values/i, 'compass'], [/family|intergenerational/i, 'people']];
-const pick = (t: string) => (RULES.find(([r]) => r.test(t)) || [, 'doc'])[1] as string;
 
-const SD: Record<string, any> = Object.fromEntries(SERVICE_DETAILS.map((x: any) => [x.slug, x]));
-const SUM: Record<string, string> = Object.fromEntries(SERVICES.map((x: any) => [x.slug, x.summary]));
-const svcSrc = read('services.html');
+// Diana's 11/30 taglines and wording
+const TAGLINES = ['Your finances, organized and current.', 'Your taxes, planned throughout the year.', 'Your insurance, thoughtfully coordinated.', 'Your investment picture, consolidated.',
+  'Your wishes, carried into action.', 'Your records, secure and within reach.', 'Your family&rsquo;s values, shared across generations.', 'Your next generation, financially prepared.', 'Your homes and travel, managed with care.'];
+const wording = (t: string) => t.replace('in coordination with your tax preparer.', 'in coordination with your CPA.').replace('external investment advisers', 'external investment advisors');
+const svcSrc = wording(read('services.html'));
 const SLUGS = ['financial-administration', 'tax-and-compliance', 'risk-and-insurance', 'investment-coordination', 'estate-and-legal',
   'documents-and-information', 'governance-and-philanthropy', 'next-generation-education', 'travel-and-property'];
 const blocks = [...svcSrc.matchAll(/<h3>(.*?)<\/h3><p class="g">(.*?)<\/p><\/div><ul>(.*?)<\/ul>/g)];
-const SV = SLUGS.map((slug, k) => ({ slug, name: blocks[k][1], tag: blocks[k][2], items: [...blocks[k][3].matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]) }));
-const NM: Record<string, string> = Object.fromEntries(SV.map(s => [s.slug, s.name]));
+const SV = SLUGS.map((slug, k) => ({ slug, name: blocks[k][1], tag: TAGLINES[k], items: [...blocks[k][3].matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]) }));
 
-const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">';
+const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">';
 const DISC = svcSrc.match(/<p class="disc">[\s\S]*?<\/p>/)![0];
 
 function page(title: string, on: string, body: string, p = '', desc = '', hdr = 'dark') {
   const nav = [['s', 'services.html', 'Services'], ['a', 'about.html', 'About'], ['c', 'contact.html', 'Contact Us']]
     .map(([k, h, t]) => `<a href="${p}${h}"${k === on ? ' class="on"' : ''}>${t}</a>`).join('');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | NovoTime</title>${desc ? `<meta name="description" content="${desc}">` : ''}
-<link rel="icon" href="${p}assets/nt-mark.svg">${FONTS}<link rel="stylesheet" href="${p}assets/site.css"><link rel="stylesheet" href="${p}assets/pages.css"></head><body class="sub">
+<link rel="icon" href="${p}assets/nt-mark.svg">${FONTS}<link rel="stylesheet" href="${p}assets/site.css"><link rel="stylesheet" href="${p}assets/pages.css"><link rel="stylesheet" href="${p}assets/n30.css"></head><body class="sub">
 <header class="top ${hdr}"><a class="lk" href="${p}index.html"><img src="${p}assets/nt-mark.svg" alt=""><span>NovoTime</span></a><nav class="main">${nav}</nav></header>
 ${body}
 <footer><div class="w"><div class="cols"><div><a class="lk" href="${p}index.html"><img src="${p}assets/nt-mark.svg" alt=""><span>NovoTime</span></a><p class="tag">Independent by design. Personal by nature.</p></div>
@@ -86,35 +75,15 @@ const cta = (p = '', btn = 'Contact us') => `<section class="cta"><div class="w"
 const phead = (h1: string, lt = false) => `<section class="phead${lt ? ' lt' : ''}"><canvas id="c" data-v="flow"${lt ? ' data-t="light"' : ''} aria-hidden="true"></canvas><div class="w"><h1>${h1}</h1></div></section>`;
 const faq = (items: any[]) => items.map(q => `<details class="qa reveal"><summary>${E(q.q)}</summary><p>${E(q.a)}</p></details>`).join('');
 
-// services overview: an even three by three grid with Diana's names and taglines
-const cells = SV.map((s, k) => `<a class="gc reveal" data-d="${(k % 3) * 120}" href="services/${s.slug}.html"><span class="gl" aria-hidden="true"></span>${icon(SVC_IC[s.slug])}<h2>${s.name}</h2><p>${s.tag}</p><span class="go">View service</span></a>`).join('');
-const glow = `<script>document.querySelectorAll('.gc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}))</script>`;
+// services: one page, each service opens to show what is included (Diana 11/30)
+const sitems = SV.map(s => `<details class="si reveal" id="${s.slug}"><summary><span class="t">${s.name}</span><span class="g">${s.tag}</span></summary><ul>${s.items.map(t => `<li>${t}</li>`).join('')}</ul></details>`).join('');
+const sopen = `<script>(function(){function o(){var h=location.hash.slice(1),d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'start'})}}addEventListener('hashchange',o);o()})()</script>`;
 write('services.html', page('Our Services', 's', phead('Our Services') +
-  `<section class="sgrid"><svg class="lines" data-l="light" aria-hidden="true"></svg><div class="w"><div class="gg">${cells}</div></div></section>${glow}` + cta(),
+  `<section class="slist"><div class="w"><div class="sl">${sitems}</div></div></section>${sopen}` + cta(),
   '', 'The nine services NovoTime provides to families, from financial administration to travel and property.'));
-
-// service pages
+// old service page addresses send visitors to their section of the services page
 mkdirSync(`${OUT}/services`, { recursive: true });
-const carousel = `<script>document.querySelectorAll('.car').forEach(c=>{const t=c.querySelector('.track'),st=()=>t.querySelector('.rc').offsetWidth+32;c.querySelector('.prev').onclick=()=>t.scrollBy({left:-st(),behavior:'smooth'});c.querySelector('.next').onclick=()=>t.scrollBy({left:st(),behavior:'smooth'})})</script>`;
-const arrow = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-for (const s of SV) {
-  const d = SD[s.slug];
-  const intro = d.intro.slice(0, 2).map((t: string) => `<p class="reveal">${E(t)}</p>`).join('');
-  const rows = s.items.map((t, k) => `<li class="reveal" data-d="${(k % 3) * 100}">${icon(pick(t))}<p>${t}</p></li>`).join('');
-  const led = d.ledger.map((r: any, k: number) => `<div class="dd reveal" data-d="${(k % 2) * 100}"><h3>${E(r.task)}</h3><p>${E(r.with)}.</p></div>`).join('');
-  const ih = d.inHouse.map((t: string, k: number) => `<li class="reveal" data-d="${k * 90}">${icon(pick(t))}<p>${E(t)}</p></li>`).join('');
-  const k0 = SLUGS.indexOf(s.slug);
-  const others = [...SLUGS.slice(k0 + 1), ...SLUGS.slice(0, k0)];
-  const rel = others.map(r => `<a class="rc" href="${r}.html">${icon(SVC_IC[r])}<h3>${NM[r]}</h3><p>${SV.find(x => x.slug === r)!.tag}</p><span class="go">View service</span></a>`).join('');
-  const body = phead(s.name) +
-    `<section class="sintro"><div class="w"><h2 class="reveal">${E(d.headline)}</h2><div class="lede">${intro}</div></div></section>` +
-    `<section class="incl"><div class="w"><h2 class="reveal">What&rsquo;s Included</h2><ul class="rows" style="--c:${s.items.length % 2 === 0 ? 2 : 3}">${rows}</ul></div></section>` +
-    `<section class="ledger"><svg class="lines" data-l="dark" aria-hidden="true"></svg><div class="w"><h2 class="reveal">How We Handle <em>the Everyday</em></h2><div class="ddg">${led}</div></div></section>` +
-    `<section class="who"><div class="w"><h2 class="reveal">Who Does the Work</h2><ul class="ihs">${ih}</ul></div></section>` +
-    `<section class="faqs"><div class="w"><h2 class="reveal">Common Questions</h2><div class="qas">${faq(d.faqs)}</div></div></section>` +
-    `<section class="related"><div class="w"><div class="car"><div class="carh"><h2 class="reveal">Explore Other Services</h2><div class="nav2"><button class="prev" aria-label="Previous">${arrow('M15 5l-7 7 7 7')}</button><button class="next" aria-label="Next">${arrow('M9 5l7 7-7 7')}</button></div></div><div class="track">${rel}</div></div></div></section>${carousel}` + cta('../');
-  write(`services/${s.slug}.html`, page(s.name, 's', body, '../', E(SUM[s.slug])));
-}
+for (const s of SV) writeFileSync(`${OUT}/services/${s.slug}.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../services.html#${s.slug}"><link rel="canonical" href="../services.html#${s.slug}"><title>${s.name} | NovoTime</title></head><body><a href="../services.html#${s.slug}">${s.name}</a></body></html>\n`);
 
 // about: team first, built from Diana's working copy
 // small line illustrations for the three roles, drawn in gold over the navy tiles
@@ -190,18 +159,23 @@ write('contact.html', page('Contact Us', 'c', phead('Let&rsquo;s start <em>a con
   '', 'Start a conversation with NovoTime in Omaha.'));
 
 // homepage: About link, subpage styles, and a link from each service panel to its page
-let idx = read('index.html').replaceAll('href="founder.html"', 'href="about.html"')
-  .replace('<h1>Your financial life,<br><em>brought together.</em></h1>', '<h1>Your financial life,<br><em>brought together</em><span class="l3">by one team, fully on your side.</span></h1>')
+let idx = wording(read('index.html')).replaceAll('href="founder.html"', 'href="about.html"')
+  .replace('<h1>Your financial life,<br><em>brought together.</em></h1>', '<h1>Your financial life,<br><em>brought together</em><br>by one team, fully on your side.</h1>')
   .replace('One team with nothing to sell, so you have more time and peace of mind for what matters to you.', 'So you have more time and peace of mind for what matters most.')
   .replace('Let&rsquo;s make room<br>for', 'Let&rsquo;s make time<br>for')
   .replace('</title>', '</title><meta name="description" content="NovoTime is an independent family office in Omaha. One team that handles the financial administration, tax coordination and paperwork behind your family, with nothing to sell.">')
-  .replace('<link rel="stylesheet" href="assets/site.css">', '<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/pages.css"><style>.squares{max-width:none;column-gap:120px}</style>');
+  .replace('<link rel="stylesheet" href="assets/site.css">', '<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/pages.css"><link rel="stylesheet" href="assets/n30.css"><style>.squares{max-width:none;column-gap:120px}</style>')
+  .replace('family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope', 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Manrope')
+  .replace('True wealth is rarely defined by the numbers on a statement.', 'What matters most never shows up on a statement.')
+  .replace('It is reflected in the time you reclaim, the peace of mind you gain, the legacy you build, and the freedom to direct your attention to what matters most. That is what NovoTime is built to protect.', 'It shows up in the time you get back, the peace of mind you gain, and the freedom to focus on what matters to you. That is what NovoTime is built to protect.');
+SV.forEach(s => { idx = idx.replace(new RegExp(`(<span class="t">${s.name}</span><span class="g">)[^<]*(</span>)`), `$1${s.tag}$2`); });
 SV.forEach((s, k) => {
   const a = `<div class="pane${k === 0 ? ' on' : ''}" id="sp${k}" role="tabpanel">`;
   const j = idx.indexOf(a); const e = idx.indexOf('</ul>', j) + 5;
-  idx = idx.slice(0, e) + `<a class="link light more" href="services/${s.slug}.html">View ${s.name}</a>` + idx.slice(e);
+  idx = idx.slice(0, e) + `<a class="link light more" href="services.html#${s.slug}">View ${s.name}</a>` + idx.slice(e);
 });
 const DOTS = `<section class="dots"><div class="w"><h2 class="reveal">Every Dot, <em>Connected.</em></h2><div class="stage"></div><p class="after reveal">Your CPA, attorney, insurance agent, banker, and investment advisor each do their own job well. NovoTime runs the day-to-day of your financial life and connects all of them around you, so nothing falls through the cracks.</p></div></section>`;
+writeFileSync(`${OUT}/assets/dots.js`, readFileSync(`${OUT}/assets/dots.js`, 'utf8').replace("['CPA',", "['CPAs',"));
 idx = idx.replace('<section class="approach">', DOTS + '<section class="approach">').replace('</body>', '<script src="assets/dots.js"></script></body>');
 write('index.html', idx);
 console.log('built', SV.length, 'service pages');

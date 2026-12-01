@@ -1,0 +1,33 @@
+/* NovoTime 11/30 revisions, loaded after pages.css */
+/* 11/30: services on one page, each one opens in place to show what is included */
+.slist{background:#FBFAF7}
+.sl{max-width:none;border-top:1px solid rgba(134,115,30,.3)}
+.si{border-bottom:1px solid rgba(134,115,30,.3);scroll-margin-top:24px}
+.si summary{list-style:none;cursor:pointer;position:relative;display:block;padding:34px 72px 34px 0}
+.si summary::-webkit-details-marker{display:none}
+.si summary::before,.si summary::after{content:"";position:absolute;right:8px;top:50%;width:20px;height:1.5px;background:var(--gold);transition:transform .35s ease}
+.si summary::after{transform:rotate(90deg)}
+.si[open] summary::after{transform:rotate(0)}
+.si .t{display:block;font-family:Newsreader,Georgia,serif;font-size:clamp(24px,2vw,28px);line-height:1.25;letter-spacing:-.015em;color:var(--navy);transition:color .3s}
+.si summary:hover .t,.si[open] .t{color:var(--gold)}
+.si .g{display:block;margin-top:6px;font-size:17px;line-height:1.6;color:var(--body)}
+.si ul{list-style:none;margin:0 0 36px;max-width:900px}
+.si li{position:relative;padding:14px 0 14px 28px;border-top:1px solid rgba(134,115,30,.15);font-size:17px;line-height:1.7;color:var(--body)}
+.si li::before{content:"";position:absolute;left:0;top:28px;width:14px;height:1.5px;background:var(--gold)}
+@media (max-width:760px){.si summary{padding:26px 48px 26px 0}.si .g,.si li{font-size:16px}}
+/* 11/30: no cropped logo marks behind sections */
+.note::after,.sintro::after,.svcpanel::after{display:none}
+/* 11/30: hero headline reads as one sentence at one size */
+.hero h1{font-size:clamp(40px,4.4vw,68px);line-height:1.12}
+.hero h1 em{font-style:normal}
+/* 11/30: type a notch smaller across the site */
+h2,.sintro h2,.reach h2{font-size:clamp(32px,3.6vw,52px)}
+.cta h2{font-size:clamp(38px,4.4vw,66px)}
+.phead h1{font-size:clamp(40px,4.4vw,66px)}
+.sq h3,.pillar h3,.vlist .v h3,.dd h3,.rc h3,.gc h2,.qa summary{font-size:clamp(22px,1.9vw,26px)}
+.a-story .ch .pq,.feature .big,.fd .nm{font-size:clamp(26px,2.5vw,36px)}
+.sq p,.pillar p,.cols2 p,.feature p:not(.big),.svcpanel li,.rows li,.rows li p,.ihs li,.ihs p,.a-close .zr,.a-close .close .q,.sb p,.chb p,.lede p,.qa p,.dd p,.v p,.rc p,.gc p,.pane li{font-size:17px;line-height:1.75}
+.role p{font-size:clamp(24px,1.9vw,30px)}
+@media (max-width:760px){.sq p,.pillar p,.cols2 p,.feature p:not(.big),.svcpanel li,.ihs p,.a-close .zr,.a-close .close .q,.sb p,.chb p,.lede p,.qa p,.dd p,.v p,.pane li{font-size:16px}}
+/* 11/30: both intro paragraphs in the same body color */
+.note .cols2 p{color:var(--body)}
