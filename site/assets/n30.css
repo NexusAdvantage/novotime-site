@@ -1,3 +1,21 @@
+/**
+ * @license
+ * MyFonts Webfont Build ID 3867246, 2020-12-16T11:57:38-0500
+ *
+ * The fonts listed in this notice are subject to the End User License
+ * Agreement(s) entered into by the website owner. All other parties are
+ * explicitly restricted from using the Licensed Webfonts(s).
+ *
+ * You may obtain a valid license at the URLs below.
+ *
+ * Webfont: Questa Grande Light by The Questa Project
+ * URL: https://www.myfonts.com/collections/questa-foundry
+ *
+ * © 2026 MyFonts Inc. */
+/* Diana's brand font for headings and the NovoTime wordmark; the build puts it ahead of Newsreader and Bodoni Moda */
+@font-face{font-family:"QuestaGrandeLight";src:url("fonts/questa-grande-light.woff2") format("woff2"),url("fonts/questa-grande-light.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+/* Questa has no italic, so display lines stay upright */
+.pq,h1 em,h2 em,h3 em{font-style:normal}
 /* NovoTime 11/30 revisions, loaded after pages.css */
 /* 11/30: services on one page, each one opens in place to show what is included */
 .slist{background:#FBFAF7}

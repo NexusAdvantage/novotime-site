@@ -10,6 +10,13 @@ const SRC = 'site', OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
 cpSync(SRC, OUT, { recursive: true });
 const read = (f: string) => readFileSync(`${SRC}/${f}`, 'utf8');
+// Diana's brand font, Questa Grande Light (licensed MyFonts webfont, notice in assets/n30.css), set ahead of the stand in serifs
+mkdirSync(`${OUT}/assets/fonts`, { recursive: true });
+for (const f of ['questa-grande-light.woff2', 'questa-grande-light.woff']) cpSync(`public/fonts/${f}`, `${OUT}/assets/fonts/${f}`);
+for (const f of ['site.css', 'pages.css', 'n30.css']) {
+  const p = `${OUT}/assets/${f}`;
+  writeFileSync(p, readFileSync(p, 'utf8').replaceAll('Newsreader,', 'QuestaGrandeLight,Newsreader,').replaceAll("'Bodoni Moda'", "QuestaGrandeLight,'Bodoni Moda'"));
+}
 // Diana spells it advisor everywhere; the legal disclosure keeps its regulatory wording
 const advisor = (s: string) => s.split(/(<p class="disc">[\s\S]*?<\/p>)/).map(p => p.startsWith('<p class="disc">') ? p : p.replace(/([Aa])dviser/g, '$1dvisor')).join('');
 const write = (f: string, s: string) => writeFileSync(`${OUT}/${f}`, advisor(s));
