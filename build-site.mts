@@ -148,6 +148,8 @@ const ABOUT = {
 };
 // Diana's LinkedIn profile, shown under her photo once the address is set
 const LINKEDIN = 'https://www.linkedin.com/in/diana-v-novoselska-18ba5517/';
+// stand in team photo (Unsplash, free license) until NovoTime's photoshoot
+const TEAM_PHOTO = 'https://images.unsplash.com/photo-1758691736975-9f7f643d178e?w=1800&q=80&auto=format&fit=crop';
 const words = (t: string) => E(t).split(/(\s+)/).map(w => /^\s+$/.test(w) ? w : `<span>${w}</span>`).join('');
 const aboutHero = `<section class="phead ahero"><canvas id="c" data-v="flow" aria-hidden="true"></canvas><div class="w ahg"><div><p class="aeb">About NovoTime</p><h1>The Purpose Behind <em>NovoTime.</em></h1><p class="sub">We run the day-to-day, bring your advisors together, and make sure nothing falls through the cracks.</p></div></div></section>`;
 // the NovoTime mark drawn as a fine gold outline, used large and cropped as the page's graphic device
@@ -167,7 +169,7 @@ const story =
   // 12/2: Independent by Design and What Our Name Means side by side on navy, team photo below
   `</div><section class="sa a-pair"><div class="w"><div class="pair"><div class="pc reveal"><h2>Independent by <em>Design</em></h2><div class="sb">${ABOUT.different.map(t => `<p>${E(t)}</p>`).join('')}</div></div>` +
   `<div class="pc reveal" data-d="120"><h2>What Our Name <em>Means</em></h2><div class="sb">${ABOUT.name.map(t => `<p>${t}</p>`).join('')}</div></div></div>` +
-  `<div class="tph tph2 reveal"><div class="tph-in"><img src="assets/nt-mark.svg" alt=""><span>Team photo</span></div></div></div></section>`;
+  `<div class="tph tph2 reveal"><img class="tphoto" src="${TEAM_PHOTO}" alt="A small team of professionals" loading="lazy"></div></div></section>`;
 const vals = VALUES.map((v: any) => `<div class="v reveal"><h3>${v.title}</h3><p>${E(v.lines[0])} ${E(v.lines[1])}</p></div>`).join('');
 const closing = `<section class="sa a-close"><div class="w"><p class="zr reveal">${E(ABOUT.zeroes)}</p><div class="close"><p class="q">${words(ABOUT.quote)}</p></div></div></section>`;
 const aboutFx = `<script>(function(){const q=document.querySelectorAll('.close .q span');if(matchMedia('(prefers-reduced-motion: reduce)').matches){q.forEach(s=>s.classList.add('on'));return}
