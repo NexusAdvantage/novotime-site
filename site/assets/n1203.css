@@ -1,0 +1,24 @@
+/**
+ * @license
+ * MyFonts Webfont Build ID 3867246, 2020-12-16T11:57:38-0500
+ *
+ * The fonts listed in this notice are subject to the End User License
+ * Agreement(s) entered into by the website owner. All other parties are
+ * explicitly restricted from using the Licensed Webfonts(s).
+ *
+ * You may obtain a valid license at the URLs below.
+ *
+ * Webfont: Questa Regular by The Questa Project
+ * URL: https://www.myfonts.com/collections/questa-foundry
+ *
+ * Webfont: Questa Medium by The Questa Project
+ * URL: https://www.myfonts.com/collections/questa-foundry
+ *
+ * © 2026 MyFonts Inc. */
+/* Diana's text font, Questa, for all body copy; the build puts it ahead of Manrope everywhere */
+@font-face{font-family:"QuestaText";src:url("fonts/questa-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"QuestaText";src:url("fonts/questa-medium.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+/* keep both founder pull quotes the same size (an older .letter rule enlarged only the first paragraph) */
+.a-story .lt .lq{margin-top:0;font-size:clamp(26px,2.4vw,34px);line-height:1.25;color:var(--navy)}
+.a-story .lsig p{margin-top:0}
+.a-story .lsig .rl{margin-top:8px}
