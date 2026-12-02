@@ -147,7 +147,7 @@ const ABOUT = {
   quote: 'Bring us the problems everyone else doesn’t want to deal with. That’s where we do our best work.',
 };
 // Diana's LinkedIn profile, shown under her photo once the address is set
-const LINKEDIN = '';
+const LINKEDIN = 'https://www.linkedin.com/in/diana-v-novoselska-18ba5517/';
 const words = (t: string) => E(t).split(/(\s+)/).map(w => /^\s+$/.test(w) ? w : `<span>${w}</span>`).join('');
 const aboutHero = `<section class="phead ahero"><canvas id="c" data-v="flow" aria-hidden="true"></canvas><div class="w ahg"><div><p class="aeb">About NovoTime</p><h1>The Purpose Behind <em>NovoTime.</em></h1><p class="sub">We run the day-to-day, bring your advisors together, and make sure nothing falls through the cracks.</p></div></div></section>`;
 // the NovoTime mark drawn as a fine gold outline, used large and cropped as the page's graphic device
