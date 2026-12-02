@@ -12,13 +12,13 @@
 .pick.on::after{border-color:var(--gold);background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12h12M13 7l5 5-5 5'/%3E%3C/svg%3E") center/18px no-repeat}
 .svcpanel[hidden]{display:none}
 .svcpanel{min-height:0}
-.pane .pb{margin-top:14px;max-width:760px;font-size:19px;line-height:1.7;color:#C3CEDB}
+.pane .pb{margin-top:14px;max-width:none;font-size:19px;line-height:1.7;color:#C3CEDB}
 @media (max-width:760px){.pick{padding-right:52px}.pick::after{top:18px;width:32px;height:32px}.pane .pb{font-size:17px}}
 
 /* services page: Diana's checklist description above each list, no count line */
 .sc{min-height:0;padding-bottom:64px}
 .sc::after{bottom:30px}
-.sp .lead{max-width:920px;margin-bottom:30px;font-size:19px;line-height:1.75;color:#fff}
+.sp .lead{max-width:none;margin-bottom:30px;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:21px;line-height:1.7;color:#fff}
 @media (max-width:760px){.sp .lead{font-size:17px}}
 
 /* about: hero without the photo */
