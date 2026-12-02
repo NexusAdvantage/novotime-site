@@ -18,7 +18,7 @@
 /* services page: Diana's checklist description above each list, no count line */
 .sc{min-height:0;padding-bottom:64px}
 .sc::after{bottom:30px}
-.sp .lead{max-width:920px;margin-bottom:30px;font-size:19px;line-height:1.75;color:#fff}
+.sp .lead{max-width:none;margin-bottom:30px;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:21px;line-height:1.7;color:#fff}
 @media (max-width:760px){.sp .lead{font-size:17px}}
 
 /* about: hero without the photo */
