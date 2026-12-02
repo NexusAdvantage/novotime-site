@@ -9,7 +9,7 @@ export const FAQ = [
   },
   {
     "q": "What Does It Cost?",
-    "a": "One flat monthly fee, based on the services you choose and the complexity of your situation. It’s agreed up front and changes only if your situation becomes more or less complex, never because of the number of zeroes on your statements."
+    "a": "One flat monthly fee, based on the services you choose and the complexity of your needs. It’s agreed up front and changes only if your needs become more or less complex, never because of the number of zeroes on your statements."
   },
   {
     "q": "Do I Have to Sign a Long-Term Contract?",
@@ -17,7 +17,7 @@ export const FAQ = [
   },
   {
     "q": "Will You Replace My Current Advisors?",
-    "a": "No. Your tax preparer, attorney, investment advisors, and other professionals keep their roles. We work alongside them, provide complete and organized information, and coordinate their efforts so everyone is working toward the same goals. If you decide to look for a new advisor, we can help organize the search and interview process."
+    "a": "No. Your CPA, attorney, investment advisors, and other professionals keep their roles. We work alongside them, provide complete and organized information, and coordinate their efforts so everyone is working toward the same goals. If you decide to look for a new advisor, we can help organize the search and interview process."
   },
   {
     "q": "What Happens in Our First Meeting?",

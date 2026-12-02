@@ -1,0 +1,100 @@
+/* NovoTime 12/2 revisions (Diana's 12/1 feedback document), loaded last */
+
+/* one type system: Questa for headings, Manrope for all body text, no stray italics */
+.sp .lead,.a-story p,.a-pair .sb p,.role p,.svi,.sq p,.pane .pb{font-family:Manrope,sans-serif;font-style:normal}
+.a-pair .sb p em{font-style:normal;font-weight:600;color:#fff}
+
+/* top and bottom blue bands: same size on every page, compact bottom */
+.sub .phead,.sub .ahero{min-height:680px;padding:150px 0 110px}
+.sub .phead.short{min-height:430px;padding:140px 0 70px}
+.sub .phead .sub{margin-top:22px;max-width:620px;font-size:19px;line-height:1.7;color:#C3CEDB}
+.phead.flip canvas{transform:scaleX(-1)}
+.cta{padding:110px 0 96px}
+.cta h2{margin-top:18px}
+.cta .btn{margin-top:36px}
+.sub .cta{padding:64px 0 60px}
+.sub .cta h2{margin-top:0;font-size:clamp(34px,3.6vw,52px)}
+.sub .cta .btn{margin-top:30px}
+footer{padding:56px 0 30px}
+footer .disc{margin-top:36px;padding-top:22px}
+footer .bot{margin-top:14px}
+@media (max-width:760px){.sub .phead,.sub .ahero,.sub .phead.short{min-height:0;padding:130px 0 80px}.cta,.sub .cta{padding:64px 0 60px}footer{padding:48px 0 28px}}
+
+/* homepage services: tighter section, link beside the heading, rows lift a little on hover */
+.svc{padding:112px 0 104px}
+.svh{display:flex;align-items:baseline;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.svh .link{margin-top:0;white-space:nowrap}
+.svi{margin-top:18px;max-width:760px;font-size:18px;line-height:1.7;color:var(--body)}
+.svcpick{margin:44px -20px 0;column-gap:8px}
+.pick{padding:24px 20px 26px;border-radius:6px;transition:background .3s,box-shadow .3s,transform .3s}
+.pick::after{content:none;display:none}
+.pick:hover{background:#fff;box-shadow:0 18px 36px -24px rgba(0,31,64,.38);transform:translateY(-3px)}
+.pick.on{background:#fff;box-shadow:0 18px 36px -24px rgba(0,31,64,.38)}
+.pick .g{color:var(--body)}
+.svcpanel{margin-top:20px}
+@media (max-width:760px){.svc{padding:80px 0 72px}.svcpick{margin:28px -14px 0}.pick{padding:18px 14px 20px}.svcpanel{margin:0 0 8px}}
+
+/* homepage: How We Work With You, less air and full width */
+.engage{padding:112px 0}
+.engage .squares{max-width:none;margin-top:52px;column-gap:80px;row-gap:48px}
+.engage .sq{padding-top:30px}
+.engage .sq p{max-width:none;margin-top:14px;font-size:17px;line-height:1.8}
+@media (max-width:760px){.engage{padding:80px 0}.engage .squares{margin-top:36px;row-gap:36px}}
+
+/* services page: compact cards, taglines aligned per row, same gold line on every card, soft hover */
+.sc{padding:34px 36px 32px;min-height:0}
+.sc .g{margin-top:auto;padding-top:10px;padding-right:40px}
+.sc::before,.sc:hover::before,.sc.on::before{left:36px;width:44px;background:var(--gold)}
+.sc::after{right:34px;bottom:38px}
+.sc:hover{transform:none;box-shadow:0 22px 44px -28px rgba(0,31,64,.42)}
+.sc.on:hover{box-shadow:none}
+.sph{font-family:QuestaGrandeLight,Newsreader,Georgia,serif;font-weight:400;font-size:clamp(22px,1.8vw,26px);line-height:1.25;color:#fff;letter-spacing:-.01em}
+.sp .lead{max-width:66%;margin:14px 0 30px;font-size:17px;line-height:1.8;color:#C3CEDB}
+.sp li::before{left:3px;top:29px;width:7px;height:7px;border-radius:50%;transform:none;background:var(--gold-l)}
+@media (max-width:1000px){.sp .lead{max-width:none}}
+@media (max-width:760px){.sc{padding:26px 26px 26px}.sc::before,.sc:hover::before,.sc.on::before{left:26px}.sc::after{right:24px;bottom:31px}.sp .lead{font-size:16px}.sp li::before{top:27px}}
+
+/* about: the founder note as one letter */
+.a-story .letter{padding:64px 64px 60px;background:#FBFAF7;border:1px solid rgba(134,115,30,.28);border-radius:12px;box-shadow:0 30px 60px -48px rgba(0,31,64,.35)}
+.lg{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,26vw,400px);column-gap:80px;align-items:start;margin-top:48px}
+.lt .lq{font-family:QuestaGrandeLight,Newsreader,Georgia,serif;font-style:normal;font-size:clamp(26px,2.4vw,34px);line-height:1.25;letter-spacing:-.01em;color:var(--navy);margin-bottom:22px}
+.lt .lq::before{content:"\201C";color:var(--gold)}
+.lt .lq::after{content:"\201D";color:var(--gold)}
+.lt p:not(.lq):not(.nm):not(.rl){font-size:17px;line-height:1.8;color:var(--body)}
+.lt p:not(.lq)+p:not(.nm){margin-top:18px}
+.ld{position:relative;margin:44px 0;border:0;border-top:1px solid rgba(134,115,30,.28)}
+.ld::before{content:"";position:absolute;left:0;top:-1px;width:64px;height:2px;background:var(--gold)}
+.lsig{margin-top:48px;padding-top:30px;border-top:1px solid rgba(134,115,30,.28)}
+.lsig .nm{font-family:QuestaGrandeLight,Newsreader,Georgia,serif;font-size:clamp(28px,2.4vw,34px);line-height:1.2;color:var(--navy)}
+.lsig .rl{margin-top:8px;font-size:12.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.lp .dph{margin-top:0;aspect-ratio:4/5}
+.lin{display:inline-block;margin-top:20px;font-size:14.5px;font-weight:500;color:var(--navy);border-bottom:1px solid var(--gold);padding-bottom:3px}
+.edu{margin-top:20px;border-top:1px solid rgba(134,115,30,.25);padding-top:14px}
+.edu summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:12.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#7A8796}
+.edu summary::-webkit-details-marker{display:none}
+.edu summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg) translateY(-2px);transition:transform .3s}
+.edu[open] summary::after{transform:rotate(225deg) translateY(-2px)}
+.edu ul{list-style:none;margin-top:14px}
+.edu li+li{margin-top:12px}
+.edu b{display:block;font-weight:500;font-size:14px;line-height:1.45;color:var(--navy)}
+.edu span{display:block;font-size:13px;color:#7A8796}
+@media (max-width:1100px){.lg{grid-template-columns:1fr;row-gap:44px}.lp{max-width:420px}}
+@media (max-width:760px){.a-story .letter{padding:36px 22px 34px;border-radius:10px}.lg{margin-top:32px}.lt p:not(.lq):not(.nm):not(.rl){font-size:16px}.ld{margin:34px 0}}
+
+/* about: Independent by Design and What Our Name Means, text starts level in both panels */
+.pc .sb p{font-size:17px;line-height:1.8}
+
+/* about: What Guides Us, centered */
+.vals .w{text-align:center}
+.vals .vlist{justify-content:center;column-gap:64px;row-gap:24px;margin-top:56px}
+.vals .vlist .v{flex:0 0 calc((100% - 128px)/3);text-align:center;padding:36px 0 8px}
+.vals .vlist .v::before{left:50%;transform:translateX(-50%)}
+.vals .v p{max-width:340px;margin-left:auto;margin-right:auto}
+@media (max-width:1000px){.vals .vlist .v{flex-basis:calc((100% - 64px)/2)}}
+@media (max-width:760px){.vals .vlist .v{flex-basis:100%}}
+.vals .vlist .v{border-top:0}
+.sub .vals{padding-bottom:64px}
+.sub .a-close{padding-top:24px}
+.sc .g{padding-right:30px;font-size:16px}
+.sc.on:focus-visible{outline:none}
+.svh{align-items:center}
