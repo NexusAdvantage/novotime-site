@@ -22,3 +22,10 @@
 .a-story .lt .lq{margin-top:0;font-size:clamp(26px,2.4vw,34px);line-height:1.25;color:var(--navy)}
 .a-story .lsig p{margin-top:0}
 .a-story .lsig .rl{margin-top:8px}
+/* name and LinkedIn under Diana's photo */
+.a-story .lp .lsig{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:0;border-top:0}
+.a-story .lp .lsig .nm{font-size:24px}
+.a-story .lp .lsig .rl{margin-top:6px;font-size:11.5px}
+.a-story .lp .lin{flex:none;display:block;margin:0;padding:0;border:0;width:26px;height:26px;color:var(--navy);transition:color .3s}
+.a-story .lp .lin:hover{color:var(--gold)}
+.a-story .lp .lin svg{display:block;width:100%;height:100%}
