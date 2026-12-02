@@ -98,3 +98,4 @@ footer .bot{margin-top:14px}
 .sc .g{padding-right:30px;font-size:16px}
 .sc.on:focus-visible{outline:none}
 .svh{align-items:center}
+.tph2 .tphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
