@@ -15,7 +15,7 @@
  * URL: https://www.myfonts.com/collections/questa-foundry
  *
  * © 2026 MyFonts Inc. */
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;1,400&display=swap");
 @font-face{font-family:"QuestaText";src:url("fonts/questa-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"QuestaText";src:url("fonts/questa-medium.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
 /* NovoTime 12/3 revisions (Diana's 12/2 feedback document), loaded last */
@@ -103,3 +103,12 @@ footer .lk span{font-family:QuestaGrandeLight,"Bodoni Moda",serif}
 .a-pair .tph2{display:none}
 .lg{grid-template-columns:minmax(0,1fr) clamp(240px,21vw,320px)}
 @media (max-width:1100px){.lg{grid-template-columns:1fr}.lp{max-width:340px}}
+/* test: Roboto for all body text, headings and quotes stay in Questa Grande */
+body,p,li,summary,label,.cf .f,.hero .sub,.phead .sub,.sub .phead .sub,.pick .g,.sc .g,.role p,.roles .role p,.dl a,.dl p,.edu b,.edu span,.sp .lead,.a-story p,.a-pair .sb p,.svi,.sq p,.pane .pb,.aeb,.eyebrow,.leb,.spe,.lsig .rl,.edu summary,.dl span,.cf label,.cv h3,.dots .tag small,.dots .core small{font-family:Roboto,Arial,sans-serif}
+.sb p,.sq p,.engage .sq p,.pillar p,.cols2 p,.feature p:not(.big),.svi,.after,.dots .after,.pc .sb p,.vals .v p,.sub .vals .v p,.qa p,.lt p:not(.lq):not(.nm):not(.rl):not(.lclose):not(.lsign),.direct p,.sp li,.pane .pb{font-size:18px;line-height:1.7}
+.pick .g,.sc .g,.role p,.roles .role p{font-size:17px}
+.dl a,.dl p{font-size:20px;font-weight:400}
+.hero .sub,.phead .sub,.sub .phead .sub{font-size:20px}
+.sp .lead{font-size:20px}
+.aeb,.eyebrow,.leb,.spe,.lsig .rl,.edu summary,.dl span,.cf label{font-size:13px;letter-spacing:.18em}
+@media (max-width:760px){.sb p,.sq p,.engage .sq p,.pillar p,.cols2 p,.feature p:not(.big),.svi,.after,.dots .after,.pc .sb p,.vals .v p,.sub .vals .v p,.qa p,.lt p:not(.lq):not(.nm):not(.rl):not(.lclose):not(.lsign),.direct p,.sp li,.pane .pb{font-size:17px}.hero .sub,.phead .sub,.sub .phead .sub{font-size:18px}.sp .lead{font-size:18px}}
