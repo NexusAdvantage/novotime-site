@@ -1,22 +1,42 @@
+/**
+ * @license
+ * MyFonts Webfont Build ID 3867246, 2020-12-16T11:57:38-0500
+ *
+ * The fonts listed in this notice are subject to the End User License
+ * Agreement(s) entered into by the website owner. All other parties are
+ * explicitly restricted from using the Licensed Webfonts(s).
+ *
+ * You may obtain a valid license at the URLs below.
+ *
+ * Webfont: Questa Regular by The Questa Project
+ * URL: https://www.myfonts.com/collections/questa-foundry
+ *
+ * Webfont: Questa Medium by The Questa Project
+ * URL: https://www.myfonts.com/collections/questa-foundry
+ *
+ * © 2026 MyFonts Inc. */
+@font-face{font-family:"QuestaText";src:url("fonts/questa-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"QuestaText";src:url("fonts/questa-medium.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
 /* NovoTime 12/3 revisions (Diana's 12/2 feedback document), loaded last */
 
-/* one readable type system: Questa Grande for headings, Manrope for everything else, one size scale */
-body{font-family:Manrope,system-ui,sans-serif;font-size:18px}
+/* one readable type system: Questa Grande for headings, Questa for everything else, larger and darker so it reads easily */
+:root{--body:#38475A}
+body{font-family:QuestaText,Georgia,serif;font-size:19px;color:var(--body)}
 nav.main{gap:48px}
-nav.main a{font-family:Manrope,sans-serif;font-size:16px;font-weight:600;letter-spacing:.02em}
-.link,.more{font-family:Manrope,sans-serif;font-size:16px;font-weight:600;letter-spacing:.01em}
-.btn{font-family:Manrope,sans-serif;font-size:14px;font-weight:700;letter-spacing:.14em;padding:18px 34px}
-.hero .sub,.phead .sub,.sub .phead .sub{font-family:Manrope,sans-serif;font-size:20px;line-height:1.7}
-.hero .sub{max-width:720px}
-p,li,summary,label,.cf .f{font-family:Manrope,sans-serif}
-.sb p,.sq p,.engage .sq p,.pillar p,.cols2 p,.feature p:not(.big),.svi,.after,.dots .after,.pc .sb p,.vals .v p,.sub .vals .v p,.qa p,.lt p:not(.lq):not(.nm):not(.rl):not(.lclose):not(.lsign),.direct p,.sp li,.pane .pb{font-size:18px;line-height:1.75}
-.pick .g,.sc .g,.role p{font-size:17px;line-height:1.6}
-.dl a,.dl p{font-family:Manrope,sans-serif;font-size:20px;font-weight:500;line-height:1.5;letter-spacing:0}
-.aeb,.eyebrow,.leb,.spe,.lsig .rl,.edu summary,.dl span,.cf label,footer .tag,footer .disc b{font-family:Manrope,sans-serif;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
-footer{font-size:16px}
-footer .disc{font-size:13.5px}
-@media (max-width:760px){body{font-size:17px}nav.main{gap:18px}nav.main a{font-size:14px}.sb p,.sq p,.engage .sq p,.pillar p,.cols2 p,.feature p:not(.big),.svi,.after,.dots .after,.pc .sb p,.vals .v p,.sub .vals .v p,.qa p,.lt p:not(.lq):not(.nm):not(.rl):not(.lclose):not(.lsign),.direct p,.sp li,.pane .pb{font-size:17px}.hero .sub,.phead .sub,.sub .phead .sub{font-size:18px}}
-@media (max-width:420px){nav.main{gap:14px}nav.main a{font-size:13px}}
+nav.main a{font-family:QuestaText,Georgia,serif;font-size:18px;font-weight:500;letter-spacing:.01em}
+.link,.more{font-family:QuestaText,Georgia,serif;font-size:18px;font-weight:500;letter-spacing:.01em}
+.btn{font-family:QuestaText,Georgia,serif;font-size:15px;font-weight:500;letter-spacing:.12em;padding:19px 36px}
+.hero .sub,.phead .sub,.sub .phead .sub{font-family:QuestaText,Georgia,serif;font-size:22px;line-height:1.65}
+.hero .sub{max-width:760px}
+p,li,summary,label,.cf .f{font-family:QuestaText,Georgia,serif}
+.sb p,.sq p,.engage .sq p,.pillar p,.cols2 p,.feature p:not(.big),.svi,.after,.dots .after,.pc .sb p,.vals .v p,.sub .vals .v p,.qa p,.lt p:not(.lq):not(.nm):not(.rl):not(.lclose):not(.lsign),.direct p,.sp li,.pane .pb{font-size:19px;line-height:1.7}
+.pick .g,.sc .g,.role p,.roles .role p{font-family:QuestaText,Georgia,serif;font-size:18px;line-height:1.6}
+.dl a,.dl p{font-family:QuestaText,Georgia,serif;font-size:21px;font-weight:500;line-height:1.5;letter-spacing:0}
+.aeb,.eyebrow,.leb,.spe,.lsig .rl,.edu summary,.dl span,.cf label,footer .tag,footer .disc b{font-family:QuestaText,Georgia,serif;font-size:14px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+footer{font-size:17px}
+footer .disc{font-size:14.5px;line-height:1.7}
+@media (max-width:760px){body{font-size:18px}nav.main{gap:18px}nav.main a{font-size:16px}.sb p,.sq p,.engage .sq p,.pillar p,.cols2 p,.feature p:not(.big),.svi,.after,.dots .after,.pc .sb p,.vals .v p,.sub .vals .v p,.qa p,.lt p:not(.lq):not(.nm):not(.rl):not(.lclose):not(.lsign),.direct p,.sp li,.pane .pb{font-size:18px}.hero .sub,.phead .sub,.sub .phead .sub{font-size:19px}}
+@media (max-width:420px){nav.main{gap:14px}nav.main a{font-size:15px}}
 
 /* services: Diana's layout, white cards with a chevron, the open card joins a navy panel */
 .sc{padding:36px 36px 34px;border-color:rgba(134,115,30,.22)}
@@ -27,7 +47,7 @@ footer .disc{font-size:13.5px}
 .sc.on::after{transform:rotate(225deg);bottom:34px}
 .spi{padding:52px 60px 56px}
 .spe{color:var(--gold-l)}
-.sp .lead{max-width:none;padding-right:30%;margin:18px 0 0;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.18);font-size:20px;line-height:1.7;color:#fff}
+.sp .lead{max-width:none;padding-right:30%;margin:18px 0 0;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.18);font-size:21px;line-height:1.65;color:#fff}
 .sp ul{margin-top:28px;column-gap:64px}
 .sp li{padding:12px 0 12px 28px;border-top:0;color:#D5DEE8}
 .sp li::before{left:2px;top:24px;width:7px;height:7px;border-radius:50%;transform:none;background:var(--gold-l)}
@@ -35,7 +55,7 @@ footer .disc{font-size:13.5px}
 
 /* about: the founder note, Diana's layout */
 .a-story .letter h2{margin-top:0}
-.a-story .letter p.leb{margin:0 0 14px;font-size:13px;line-height:1.4;color:var(--gold)}
+.a-story .letter p.leb{margin:0 0 14px;font-size:14px;line-height:1.4;color:var(--gold)}
 .a-story .lt .lq{margin-top:0;font-size:clamp(26px,2.4vw,34px);line-height:1.25;color:var(--navy)}
 .ld{position:relative;margin:56px 0 48px;border:0;border-top:1px solid rgba(134,115,30,.35)}
 .ld::before{display:none}
@@ -50,7 +70,9 @@ footer .disc{font-size:13.5px}
 .a-story .lp .lin:hover{color:var(--gold)}
 .a-story .lp .lin svg{display:block;width:100%;height:100%}
 .a-story .lp .edu{margin-top:24px}
-.edu b{font-size:15px}.edu span{font-size:14px}
+.edu b{font-family:QuestaText,Georgia,serif;font-size:16px}.edu span{font-family:QuestaText,Georgia,serif;font-size:15px}
 .sub .a-close{padding:72px 0 104px}
 .a-close .zr{max-width:900px;margin:0 auto;font-family:QuestaGrandeLight,Newsreader,Georgia,serif;font-size:clamp(26px,2.6vw,36px);line-height:1.35;letter-spacing:-.01em;color:var(--navy);text-align:center}
 @media (max-width:760px){.ld{margin:44px 0 40px}.ld-end{margin:44px 0 32px}.a-story .lt p.lsign:not(.lq):not(.nm){font-size:44px}.a-story .lp .lsig .nm{font-size:24px}}
+/* body copy everywhere in Questa, including blocks an earlier file set to Manrope */
+.sp .lead,.a-story p,.a-pair .sb p,.role p,.svi,.sq p,.pane .pb,.close .by small,.cv h3,.dots .tag small,.dots .core small{font-family:QuestaText,Georgia,serif}
