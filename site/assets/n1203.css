@@ -99,3 +99,7 @@ nav.main a{font-family:Roboto,Arial,sans-serif;font-size:17px;font-weight:400;le
 @media (max-width:420px){nav.main a{font-size:14px}}
 footer,footer p,footer a,footer div,footer .tag,footer .disc,footer .disc b,footer .bot{font-family:Roboto,Arial,sans-serif}
 footer .lk span{font-family:QuestaGrandeLight,"Bodoni Moda",serif}
+/* about: team photo removed, Diana's photo column a little narrower */
+.a-pair .tph2{display:none}
+.lg{grid-template-columns:minmax(0,1fr) clamp(240px,21vw,320px)}
+@media (max-width:1100px){.lg{grid-template-columns:1fr}.lp{max-width:340px}}
