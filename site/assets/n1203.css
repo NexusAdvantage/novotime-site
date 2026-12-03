@@ -112,3 +112,14 @@ body,p,li,summary,label,.cf .f,.hero .sub,.phead .sub,.sub .phead .sub,.pick .g,
 .sp .lead{font-size:20px}
 .aeb,.eyebrow,.leb,.spe,.lsig .rl,.edu summary,.dl span,.cf label{font-size:13px;letter-spacing:.18em}
 @media (max-width:760px){.sb p,.sq p,.engage .sq p,.pillar p,.cols2 p,.feature p:not(.big),.svi,.after,.dots .after,.pc .sb p,.vals .v p,.sub .vals .v p,.qa p,.lt p:not(.lq):not(.nm):not(.rl):not(.lclose):not(.lsign),.direct p,.sp li,.pane .pb{font-size:17px}.hero .sub,.phead .sub,.sub .phead .sub{font-size:18px}.sp .lead{font-size:18px}}
+
+/* header: larger logo, fixed on scroll with a fading navy background */
+header.top{position:fixed;background:rgba(0,31,64,0);box-shadow:0 1px 0 rgba(255,255,255,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background-color .45s ease,box-shadow .45s ease,padding .35s ease,backdrop-filter .45s ease}
+header.top.scrolled{background:rgba(0,36,74,.96);box-shadow:0 10px 30px rgba(0,20,45,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-top:16px;padding-bottom:16px}
+header.top .lk img{height:44px;transition:height .35s ease}
+header.top .lk span{font-size:38px;transition:font-size .35s ease}
+header.top.scrolled .lk img{height:38px}
+header.top.scrolled .lk span{font-size:33px}
+@media (max-width:760px){header.top .lk img{height:32px}header.top .lk span{font-size:28px}header.top.scrolled{padding-top:12px;padding-bottom:12px}header.top.scrolled .lk img{height:28px}header.top.scrolled .lk span{font-size:25px}}
+@media (max-width:420px){header.top .lk img{height:24px}header.top .lk span{font-size:22px}header.top.scrolled .lk img{height:23px}header.top.scrolled .lk span{font-size:21px}}
+@media (prefers-reduced-motion:reduce){header.top,header.top .lk img,header.top .lk span{transition:none}}
