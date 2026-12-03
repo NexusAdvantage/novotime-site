@@ -1,31 +1,55 @@
-/**
- * @license
- * MyFonts Webfont Build ID 3867246, 2020-12-16T11:57:38-0500
- *
- * The fonts listed in this notice are subject to the End User License
- * Agreement(s) entered into by the website owner. All other parties are
- * explicitly restricted from using the Licensed Webfonts(s).
- *
- * You may obtain a valid license at the URLs below.
- *
- * Webfont: Questa Regular by The Questa Project
- * URL: https://www.myfonts.com/collections/questa-foundry
- *
- * Webfont: Questa Medium by The Questa Project
- * URL: https://www.myfonts.com/collections/questa-foundry
- *
- * © 2026 MyFonts Inc. */
-/* Diana's text font, Questa, for all body copy; the build puts it ahead of Manrope everywhere */
-@font-face{font-family:"QuestaText";src:url("fonts/questa-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"QuestaText";src:url("fonts/questa-medium.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
-/* keep both founder pull quotes the same size (an older .letter rule enlarged only the first paragraph) */
+/* NovoTime 12/3 revisions (Diana's 12/2 feedback document), loaded last */
+
+/* one readable type system: Questa Grande for headings, Manrope for everything else, one size scale */
+body{font-family:Manrope,system-ui,sans-serif;font-size:18px}
+nav.main{gap:48px}
+nav.main a{font-family:Manrope,sans-serif;font-size:16px;font-weight:600;letter-spacing:.02em}
+.link,.more{font-family:Manrope,sans-serif;font-size:16px;font-weight:600;letter-spacing:.01em}
+.btn{font-family:Manrope,sans-serif;font-size:14px;font-weight:700;letter-spacing:.14em;padding:18px 34px}
+.hero .sub,.phead .sub,.sub .phead .sub{font-family:Manrope,sans-serif;font-size:20px;line-height:1.7}
+.hero .sub{max-width:720px}
+p,li,summary,label,.cf .f{font-family:Manrope,sans-serif}
+.sb p,.sq p,.engage .sq p,.pillar p,.cols2 p,.feature p:not(.big),.svi,.after,.dots .after,.pc .sb p,.vals .v p,.sub .vals .v p,.qa p,.lt p:not(.lq):not(.nm):not(.rl):not(.lclose):not(.lsign),.direct p,.sp li,.pane .pb{font-size:18px;line-height:1.75}
+.pick .g,.sc .g,.role p,.dl a,.dl p{font-size:17px;line-height:1.6}
+.aeb,.eyebrow,.leb,.spe,.lsig .rl,.edu summary,.dl span,.cf label,footer .tag,footer .disc b{font-family:Manrope,sans-serif;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+footer{font-size:16px}
+footer .disc{font-size:13.5px}
+@media (max-width:760px){body{font-size:17px}nav.main{gap:18px}nav.main a{font-size:14px}.sb p,.sq p,.engage .sq p,.pillar p,.cols2 p,.feature p:not(.big),.svi,.after,.dots .after,.pc .sb p,.vals .v p,.sub .vals .v p,.qa p,.lt p:not(.lq):not(.nm):not(.rl):not(.lclose):not(.lsign),.direct p,.sp li,.pane .pb{font-size:17px}.hero .sub,.phead .sub,.sub .phead .sub{font-size:18px}}
+@media (max-width:420px){nav.main{gap:14px}nav.main a{font-size:13px}}
+
+/* services: Diana's layout, white cards with a chevron, the open card joins a navy panel */
+.sc{padding:36px 36px 34px;border-color:rgba(134,115,30,.22)}
+.sc::before,.sc:hover::before,.sc.on::before{display:none}
+.sc .t{font-family:QuestaGrandeLight,Newsreader,Georgia,serif}
+.sc .g{margin-top:12px;padding-top:0;padding-right:44px}
+.sc::after{right:36px;bottom:40px;width:11px;height:11px;transform:rotate(45deg)}
+.sc.on::after{transform:rotate(225deg);bottom:34px}
+.spi{padding:52px 60px 56px}
+.spe{color:var(--gold-l)}
+.sp .lead{max-width:none;padding-right:30%;margin:18px 0 0;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.18);font-size:20px;line-height:1.7;color:#fff}
+.sp ul{margin-top:28px;column-gap:64px}
+.sp li{padding:12px 0 12px 28px;border-top:0;color:#D5DEE8}
+.sp li::before{left:2px;top:24px;width:7px;height:7px;border-radius:50%;transform:none;background:var(--gold-l)}
+@media (max-width:760px){.sc{padding:28px 26px}.sc::after{right:26px;bottom:32px}.sc.on::after{bottom:26px}.spi{padding:34px 26px 38px}.sp .lead{font-size:18px;padding-bottom:28px;padding-right:0}.sp li::before{top:22px}}
+
+/* about: the founder note, Diana's layout */
+.a-story .letter h2{margin-top:0}
+.a-story .letter p.leb{margin:0 0 14px;font-size:13px;line-height:1.4;color:var(--gold)}
 .a-story .lt .lq{margin-top:0;font-size:clamp(26px,2.4vw,34px);line-height:1.25;color:var(--navy)}
-.a-story .lsig p{margin-top:0}
-.a-story .lsig .rl{margin-top:8px}
-/* name and LinkedIn under Diana's photo */
-.a-story .lp .lsig{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:0;border-top:0}
-.a-story .lp .lsig .nm{font-size:24px}
-.a-story .lp .lsig .rl{margin-top:6px;font-size:11.5px}
-.a-story .lp .lin{flex:none;display:block;margin:0;padding:0;border:0;width:26px;height:26px;color:var(--navy);transition:color .3s}
+.ld{position:relative;margin:56px 0 48px;border:0;border-top:1px solid rgba(134,115,30,.35)}
+.ld::before{display:none}
+.ld span{position:absolute;left:50%;top:0;width:46px;height:46px;transform:translate(-50%,-50%);border:1px solid rgba(134,115,30,.35);border-radius:50%;background:#FBFAF7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23002F5F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E") center/20px no-repeat}
+.ld-end{margin:56px 0 40px}
+.a-story .lt p.lclose:not(.lq):not(.nm){font-family:QuestaGrandeLight,Newsreader,Georgia,serif;font-size:clamp(28px,2.6vw,38px);line-height:1.3;letter-spacing:-.01em;color:var(--navy)}
+.a-story .lt p.lsign:not(.lq):not(.nm){margin-top:34px;font-family:Caveat,cursive;font-weight:500;font-size:52px;line-height:1;color:var(--navy)}
+.a-story .lp .lsig{display:block;margin-top:24px;padding-top:0;border-top:0}
+.a-story .lp .lsig .nm{display:flex;align-items:center;gap:14px;margin-top:0;font-size:28px}
+.a-story .lp .lsig .rl{margin-top:10px;color:var(--gold)}
+.a-story .lp .lin{flex:none;display:block;margin:0;padding:0;border:0;width:24px;height:24px;color:var(--navy);transition:color .3s}
 .a-story .lp .lin:hover{color:var(--gold)}
 .a-story .lp .lin svg{display:block;width:100%;height:100%}
+.a-story .lp .edu{margin-top:24px}
+.edu b{font-size:15px}.edu span{font-size:14px}
+.sub .a-close{padding:72px 0 104px}
+.a-close .zr{max-width:900px;margin:0 auto;font-family:QuestaGrandeLight,Newsreader,Georgia,serif;font-size:clamp(26px,2.6vw,36px);line-height:1.35;letter-spacing:-.01em;color:var(--navy);text-align:center}
+@media (max-width:760px){.ld{margin:44px 0 40px}.ld-end{margin:44px 0 32px}.a-story .lt p.lsign:not(.lq):not(.nm){font-size:44px}.a-story .lp .lsig .nm{font-size:24px}}
