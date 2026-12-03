@@ -76,3 +76,9 @@ footer .disc{font-size:14.5px;line-height:1.7}
 @media (max-width:760px){.ld{margin:44px 0 40px}.ld-end{margin:44px 0 32px}.a-story .lt p.lsign:not(.lq):not(.nm){font-size:44px}.a-story .lp .lsig .nm{font-size:24px}}
 /* body copy everywhere in Questa, including blocks an earlier file set to Manrope */
 .sp .lead,.a-story p,.a-pair .sb p,.role p,.svi,.sq p,.pane .pb,.close .by small,.cv h3,.dots .tag small,.dots .core small{font-family:QuestaText,Georgia,serif}
+/* about: team photo sits in the same grid as the two panels above it, same width, gap, corners and gold accent */
+.a-pair .tph2{max-width:none;margin:32px 0 0;aspect-ratio:auto;height:clamp(300px,32vw,460px);border:1px solid rgba(255,255,255,.12);border-radius:6px;overflow:hidden}
+.a-pair .tph2::before{inset:auto;left:56px;top:0;width:56px;height:2px;border:0;background:var(--gold-l);z-index:2}
+.a-pair .tph2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,31,64,0) 55%,rgba(0,31,64,.35));pointer-events:none}
+.a-pair .tph2 .tphoto{object-position:50% 45%}
+@media (max-width:900px){.a-pair .tph2{margin-top:20px;height:auto;aspect-ratio:4/3}.a-pair .tph2::before{left:26px}}
