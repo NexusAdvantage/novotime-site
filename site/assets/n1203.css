@@ -10,7 +10,8 @@ nav.main a{font-family:Manrope,sans-serif;font-size:16px;font-weight:600;letter-
 .hero .sub{max-width:720px}
 p,li,summary,label,.cf .f{font-family:Manrope,sans-serif}
 .sb p,.sq p,.engage .sq p,.pillar p,.cols2 p,.feature p:not(.big),.svi,.after,.dots .after,.pc .sb p,.vals .v p,.sub .vals .v p,.qa p,.lt p:not(.lq):not(.nm):not(.rl):not(.lclose):not(.lsign),.direct p,.sp li,.pane .pb{font-size:18px;line-height:1.75}
-.pick .g,.sc .g,.role p,.dl a,.dl p{font-size:17px;line-height:1.6}
+.pick .g,.sc .g,.role p{font-size:17px;line-height:1.6}
+.dl a,.dl p{font-family:Manrope,sans-serif;font-size:20px;font-weight:500;line-height:1.5;letter-spacing:0}
 .aeb,.eyebrow,.leb,.spe,.lsig .rl,.edu summary,.dl span,.cf label,footer .tag,footer .disc b{font-family:Manrope,sans-serif;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
 footer{font-size:16px}
 footer .disc{font-size:13.5px}
