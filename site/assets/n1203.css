@@ -97,3 +97,5 @@ nav.main a{font-family:Roboto,Arial,sans-serif;font-size:17px;font-weight:400;le
 .link,.more{font-family:Roboto,Arial,sans-serif;font-size:17px;font-weight:500;letter-spacing:0}
 @media (max-width:760px){nav.main a{font-size:15px}}
 @media (max-width:420px){nav.main a{font-size:14px}}
+footer,footer p,footer a,footer div,footer .tag,footer .disc,footer .disc b,footer .bot{font-family:Roboto,Arial,sans-serif}
+footer .lk span{font-family:QuestaGrandeLight,"Bodoni Moda",serif}
