@@ -126,7 +126,7 @@ header.top.scrolled .lk span{font-size:31px}
 /* about: Novo in italic gold in What Our Name Means */
 .a-pair .sb p em{font-style:italic;font-weight:400;color:var(--gold-l)}
 /* about: Diana's headshot in black and white */
-.lp .dph{background:#EDEDED url("diana.jpg") 50% 30%/cover no-repeat;overflow:hidden}
+.lp .dph{background:#EDEDED url("IMG_6222.jpeg") 50% 30%/cover no-repeat;overflow:hidden}
 .lp .dph .fdp-in{display:none}
 /* services panel: lead the same size as the bullets, even spacing between bullets */
 .sp .lead{font-size:18px;line-height:1.7}
