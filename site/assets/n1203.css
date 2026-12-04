@@ -134,3 +134,9 @@ header.top.scrolled .lk span{font-size:31px}
 .sp li{break-inside:avoid;padding:9px 0 9px 28px}
 .sp li::before{top:21px}
 @media (max-width:760px){.sp .lead{font-size:17px}.sp ul{columns:1}.sp li::before{top:20px}}
+/* header: on scroll the NovoTime wordmark folds back into the N mark, and unfolds again at the top */
+header.top .lk img{position:relative;z-index:2;transition:height .35s ease,transform .6s cubic-bezier(.65,0,.35,1)}
+header.top .lk span{display:inline-block;transform-origin:left center;clip-path:inset(-10% -2% -10% 0);transition:opacity .45s ease,transform .6s cubic-bezier(.65,0,.35,1),clip-path .6s cubic-bezier(.65,0,.35,1),letter-spacing .6s cubic-bezier(.65,0,.35,1),font-size .35s ease}
+header.top.scrolled .lk span{opacity:0;transform:translateX(-40px);clip-path:inset(-10% 100% -10% 0);letter-spacing:-.06em;pointer-events:none}
+header.top.scrolled .lk img{transform:scale(1.08)}
+@media (prefers-reduced-motion:reduce){header.top .lk span,header.top .lk img{transition:opacity .3s ease}header.top.scrolled .lk span{transform:none;clip-path:none;letter-spacing:inherit}header.top.scrolled .lk img{transform:none}}
