@@ -134,9 +134,16 @@ header.top.scrolled .lk span{font-size:31px}
 .sp li{break-inside:avoid;padding:9px 0 9px 28px}
 .sp li::before{top:21px}
 @media (max-width:760px){.sp .lead{font-size:17px}.sp ul{columns:1}.sp li::before{top:20px}}
-/* header: on scroll the NovoTime wordmark folds back into the N mark, and unfolds again at the top */
-header.top .lk img{position:relative;z-index:2;transition:height .35s ease,transform .6s cubic-bezier(.65,0,.35,1)}
-header.top .lk span{display:inline-block;transform-origin:left center;clip-path:inset(-10% -2% -10% 0);transition:opacity .45s ease,transform .6s cubic-bezier(.65,0,.35,1),clip-path .6s cubic-bezier(.65,0,.35,1),letter-spacing .6s cubic-bezier(.65,0,.35,1),font-size .35s ease}
-header.top.scrolled .lk span{opacity:0;transform:translateX(-40px);clip-path:inset(-10% 100% -10% 0);letter-spacing:-.06em;pointer-events:none}
-header.top.scrolled .lk img{transform:scale(1.08)}
-@media (prefers-reduced-motion:reduce){header.top .lk span,header.top .lk img{transition:opacity .3s ease}header.top.scrolled .lk span{transform:none;clip-path:none;letter-spacing:inherit}header.top.scrolled .lk img{transform:none}}
+/* header: at the top only the NovoTime wordmark shows; on scroll its letters gather to the left and form the N mark, and spread back out at the top */
+header.top .lk{position:relative;gap:0}
+header.top .lk span{display:inline-flex;white-space:nowrap}
+header.top.scrolled .lk span{font-size:35px}
+header.top .lk .ltc{display:inline-block;font-style:normal;transition:transform .55s cubic-bezier(.65,0,.35,1),opacity .4s ease;transition-delay:calc(.12s + var(--i) * 28ms)}
+header.top.scrolled .lk .ltc{transform:translateX(var(--x)) scale(.55);opacity:0;transition-delay:calc(var(--r) * 28ms)}
+header.top.scrolled .lk .ltc:first-child{transform:none;transition:opacity .3s ease .34s}
+header.top .lk img{position:absolute;left:0;top:50%;opacity:0;transform:translateY(-50%) scale(.45);transform-origin:center;transition:opacity .25s ease,transform .45s cubic-bezier(.2,.8,.2,1),height .35s ease}
+header.top.scrolled .lk img{opacity:1;transform:translateY(-50%) scale(1);transition:opacity .35s ease .3s,transform .55s cubic-bezier(.2,.8,.2,1) .26s,height .35s ease}
+@media (max-width:760px){header.top.scrolled .lk span{font-size:26px}}
+@media (max-width:420px){header.top.scrolled .lk span{font-size:22px}}
+@media (max-width:350px){header.top .lk img{position:static;opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){header.top .lk .ltc,header.top.scrolled .lk .ltc,header.top .lk img,header.top.scrolled .lk img{transition:opacity .3s ease;transition-delay:0s}header.top.scrolled .lk .ltc{transform:none}header.top .lk img,header.top.scrolled .lk img{transform:translateY(-50%)}}
