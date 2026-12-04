@@ -136,13 +136,13 @@ header.top.scrolled .lk span{font-size:31px}
 @media (max-width:760px){.sp .lead{font-size:17px}.sp ul{columns:1}.sp li::before{top:20px}}
 /* header: at the top only the gold NovoTime wordmark shows; on scroll the letters gather into the N and the N is traced into the logo, then it unwinds back into the word at the top */
 header.top .lk{position:relative;gap:0}
-header.top .lk span{display:inline-flex;white-space:nowrap;color:#86731E}
+header.top .lk span{display:inline-flex;white-space:nowrap;color:var(--gold-l)}
 header.top.scrolled .lk span{font-size:35px}
 header.top .lk img{display:none}
-header.top .lk .ltc{display:inline-block;font-style:normal;transition:transform .55s cubic-bezier(.65,0,.35,1),opacity .4s ease;transition-delay:calc(.28s + var(--i) * 28ms)}
-header.top.scrolled .lk .ltc{transform:translateX(var(--x)) scale(.5);opacity:0;transition-delay:calc(var(--r) * 26ms)}
-header.top .lk .ltc:first-child{transition:transform .45s cubic-bezier(.2,.8,.2,1) .2s,opacity .3s ease .25s}
-header.top.scrolled .lk .ltc:first-child{transform:scale(1.25);opacity:0;transition:transform .5s cubic-bezier(.65,0,.35,1) .18s,opacity .3s ease .42s}
+header.top .lk .ltc{display:inline-block;font-style:normal;transition:transform .55s cubic-bezier(.65,0,.35,1),opacity .4s ease,color .5s ease;transition-delay:calc(.28s + var(--i) * 28ms)}
+header.top.scrolled .lk .ltc{color:#86731E;transform:translateX(var(--x)) scale(.5);opacity:0;transition-delay:calc(var(--r) * 26ms)}
+header.top .lk .ltc:first-child{transition:transform .45s cubic-bezier(.2,.8,.2,1) .2s,opacity .3s ease .25s,color .5s ease .25s}
+header.top.scrolled .lk .ltc:first-child{transform:scale(1.25);opacity:0;transition:transform .5s cubic-bezier(.65,0,.35,1) .18s,opacity .3s ease .42s,color .3s ease}
 header.top .lk .mk{--mh:35px;position:absolute;left:0;top:50%;height:var(--mh);width:calc(var(--mh) * 1.52);transform:translateY(-50%);overflow:visible;pointer-events:none}
 header.top .lk .mk path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s cubic-bezier(.65,0,.35,1)}
 header.top .lk .mk path+path{transition-delay:.06s}
