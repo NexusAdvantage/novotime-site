@@ -116,10 +116,21 @@ body,p,li,summary,label,.cf .f,.hero .sub,.phead .sub,.sub .phead .sub,.pick .g,
 /* header: larger logo, fixed on scroll with a fading navy background */
 header.top{position:fixed;background:rgba(0,31,64,0);box-shadow:0 1px 0 rgba(255,255,255,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background-color .45s ease,box-shadow .45s ease,padding .35s ease,backdrop-filter .45s ease}
 header.top.scrolled{background:rgba(0,36,74,.96);box-shadow:0 10px 30px rgba(0,20,45,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-top:16px;padding-bottom:16px}
-header.top .lk img{height:44px;transition:height .35s ease}
-header.top .lk span{font-size:38px;transition:font-size .35s ease}
-header.top.scrolled .lk img{height:38px}
-header.top.scrolled .lk span{font-size:33px}
-@media (max-width:760px){header.top .lk img{height:32px}header.top .lk span{font-size:28px}header.top.scrolled{padding-top:12px;padding-bottom:12px}header.top.scrolled .lk img{height:28px}header.top.scrolled .lk span{font-size:25px}}
+header.top .lk img{height:40px;transition:height .35s ease}
+header.top .lk span{font-size:35px;transition:font-size .35s ease}
+header.top.scrolled .lk img{height:35px}
+header.top.scrolled .lk span{font-size:31px}
+@media (max-width:760px){header.top .lk img{height:30px}header.top .lk span{font-size:26px}header.top.scrolled{padding-top:12px;padding-bottom:12px}header.top.scrolled .lk img{height:27px}header.top.scrolled .lk span{font-size:24px}}
 @media (max-width:420px){header.top .lk img{height:24px}header.top .lk span{font-size:22px}header.top.scrolled .lk img{height:23px}header.top.scrolled .lk span{font-size:21px}}
 @media (prefers-reduced-motion:reduce){header.top,header.top .lk img,header.top .lk span{transition:none}}
+/* about: Novo in italic gold in What Our Name Means */
+.a-pair .sb p em{font-style:italic;font-weight:400;color:var(--gold-l)}
+/* about: Diana's headshot in black and white */
+.lp .dph{background:#EDEDED url("diana.jpg") 50% 30%/cover no-repeat;overflow:hidden}
+.lp .dph .fdp-in{display:none}
+/* services panel: lead the same size as the bullets, even spacing between bullets */
+.sp .lead{font-size:18px;line-height:1.7}
+.sp ul{display:block;columns:2;column-gap:64px}
+.sp li{break-inside:avoid;padding:9px 0 9px 28px}
+.sp li::before{top:21px}
+@media (max-width:760px){.sp .lead{font-size:17px}.sp ul{columns:1}.sp li::before{top:20px}}
