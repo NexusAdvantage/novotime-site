@@ -31,7 +31,9 @@
     W = st.clientWidth; H = st.clientHeight; cx = W / 2; cy = H / 2; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const m = Math.min(W, H), small = W < 700;
     rN = m * (small ? .24 : .25); rC = rN * (small ? .72 : .74);
-    const rx = W * (small ? .34 : .4), ry = H * (small ? .42 : .38);
+    // phones: a true circle near the top, with the NovoTime tag below the bottom labels
+    if (small) { cy = W * .37 + 58; rN = W * .22; rC = rN * .72; }
+    const rx = small ? W * .37 : W * .4, ry = small ? W * .37 : H * .38;
     home = names.map((_, k) => { const a = -Math.PI / 2 + Math.PI / N + k * 2 * Math.PI / N; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
     for (const c of [ring, halo]) { c.setAttribute('cx', cx); c.setAttribute('cy', cy); }
     ring.setAttribute('r', rN); halo.setAttribute('r', rN + 14);
@@ -44,7 +46,7 @@
     [[cx, cy - rs], [cx - rs, cy], [cx + rs, cy]].forEach(([x, y], i) => { studs[i].setAttribute('cx', x); studs[i].setAttribute('cy', y); });
     const C = 2 * Math.PI * rN; ring.style.strokeDasharray = C; ring._c = C;
     core.style.cssText = `left:${cx}px;top:${cy}px;width:${rC * 2}px;height:${rC * 2}px`;
-    tag.style.left = cx + 'px'; tag.style.top = (cy + rN + (small ? 30 : 34)) + 'px';
+    tag.style.left = cx + 'px'; tag.style.top = (small ? cy + ry + 100 : cy + rN + 34) + 'px';
     draw(true);
   }
   const cl = v => Math.max(0, Math.min(1, v));

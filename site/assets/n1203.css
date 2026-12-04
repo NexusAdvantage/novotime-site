@@ -125,8 +125,8 @@ header.top.scrolled .lk span{font-size:31px}
 @media (prefers-reduced-motion:reduce){header.top,header.top .lk img,header.top .lk span{transition:none}}
 /* about: Novo in italic gold in What Our Name Means */
 .a-pair .sb p em{font-style:italic;font-weight:400;color:var(--gold-l)}
-/* about: Diana's headshot in black and white */
-.lp .dph{background:#EDEDED url("IMG_6222.jpeg") 50% 30%/cover no-repeat;overflow:hidden}
+/* about: Diana's headshot in color, shown whole at the photo's own proportions so nothing is cropped */
+.lp .dph{aspect-ratio:1320/1580;background:#EDEDED url("IMG_6224.jpeg") center/cover no-repeat;overflow:hidden}
 .lp .dph .fdp-in{display:none}
 /* services panel: lead the same size as the bullets, even spacing between bullets */
 .sp .lead{font-size:18px;line-height:1.7}
@@ -147,3 +147,5 @@ header.top.scrolled .lk img{opacity:1;transform:translateY(-50%) scale(1);transi
 @media (max-width:420px){header.top.scrolled .lk span{font-size:22px}}
 @media (max-width:350px){header.top .lk img{position:static;opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){header.top .lk .ltc,header.top.scrolled .lk .ltc,header.top .lk img,header.top.scrolled .lk img{transition:opacity .3s ease;transition-delay:0s}header.top.scrolled .lk .ltc{transform:none}header.top .lk img,header.top.scrolled .lk img{transform:translateY(-50%)}}
+/* home: the Every Dot diagram on phones, a round ring with room for every label and the NovoTime tag below */
+@media (max-width:700px){.dots .stage{height:490px}.dots .nd span{width:92px}}
