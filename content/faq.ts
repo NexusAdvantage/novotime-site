@@ -17,7 +17,7 @@ export const FAQ = [
   },
   {
     "q": "Will You Replace My Current Advisors?",
-    "a": "No. Your CPA, attorney, advisor, and other professionals keep their roles. We work alongside them, provide complete and organized information, and coordinate their efforts so everyone is working toward the same goals. If you decide to look for a new advisor, we can help organize the search and interview process."
+    "a": "No. Your CPA, attorney, financial advisor, and other professionals keep their roles. We work alongside them, provide complete and organized information, and coordinate their efforts so everyone is working toward the same goals. If you decide to look for a new financial advisor, we can help organize the search and interview process."
   },
   {
     "q": "What Happens in Our First Meeting?",
