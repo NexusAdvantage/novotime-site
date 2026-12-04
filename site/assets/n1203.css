@@ -126,7 +126,7 @@ header.top.scrolled .lk span{font-size:31px}
 /* about: Novo in italic gold in What Our Name Means */
 .a-pair .sb p em{font-style:italic;font-weight:400;color:var(--gold-l)}
 /* about: Diana's headshot in color, shown whole at the photo's own proportions so nothing is cropped */
-.lp .dph{aspect-ratio:1320/1580;background:#EDEDED url("IMG_6224.jpeg") center/cover no-repeat;overflow:hidden}
+.lp .dph{aspect-ratio:1320/1580;border:10px solid #002F5F;background:#EDEDED url("IMG_6224.jpeg") center/cover no-repeat;background-origin:padding-box;overflow:hidden}
 .lp .dph .fdp-in{display:none}
 /* services panel: lead the same size as the bullets, even spacing between bullets */
 .sp .lead{font-size:18px;line-height:1.7}
@@ -134,18 +134,23 @@ header.top.scrolled .lk span{font-size:31px}
 .sp li{break-inside:avoid;padding:9px 0 9px 28px}
 .sp li::before{top:21px}
 @media (max-width:760px){.sp .lead{font-size:17px}.sp ul{columns:1}.sp li::before{top:20px}}
-/* header: at the top only the NovoTime wordmark shows; on scroll its letters gather to the left and form the N mark, and spread back out at the top */
+/* header: at the top only the gold NovoTime wordmark shows; on scroll the letters gather into the N and the N is traced into the logo, then it unwinds back into the word at the top */
 header.top .lk{position:relative;gap:0}
-header.top .lk span{display:inline-flex;white-space:nowrap}
+header.top .lk span{display:inline-flex;white-space:nowrap;color:#86731E}
 header.top.scrolled .lk span{font-size:35px}
-header.top .lk .ltc{display:inline-block;font-style:normal;transition:transform .55s cubic-bezier(.65,0,.35,1),opacity .4s ease;transition-delay:calc(.12s + var(--i) * 28ms)}
-header.top.scrolled .lk .ltc{transform:translateX(var(--x)) scale(.55);opacity:0;transition-delay:calc(var(--r) * 28ms)}
-header.top.scrolled .lk .ltc:first-child{transform:none;transition:opacity .3s ease .34s}
-header.top .lk img{position:absolute;left:0;top:50%;opacity:0;transform:translateY(-50%) scale(.45);transform-origin:center;transition:opacity .25s ease,transform .45s cubic-bezier(.2,.8,.2,1),height .35s ease}
-header.top.scrolled .lk img{opacity:1;transform:translateY(-50%) scale(1);transition:opacity .35s ease .3s,transform .55s cubic-bezier(.2,.8,.2,1) .26s,height .35s ease}
-@media (max-width:760px){header.top.scrolled .lk span{font-size:26px}}
-@media (max-width:420px){header.top.scrolled .lk span{font-size:22px}}
-@media (max-width:350px){header.top .lk img{position:static;opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){header.top .lk .ltc,header.top.scrolled .lk .ltc,header.top .lk img,header.top.scrolled .lk img{transition:opacity .3s ease;transition-delay:0s}header.top.scrolled .lk .ltc{transform:none}header.top .lk img,header.top.scrolled .lk img{transform:translateY(-50%)}}
+header.top .lk img{display:none}
+header.top .lk .ltc{display:inline-block;font-style:normal;transition:transform .55s cubic-bezier(.65,0,.35,1),opacity .4s ease;transition-delay:calc(.28s + var(--i) * 28ms)}
+header.top.scrolled .lk .ltc{transform:translateX(var(--x)) scale(.5);opacity:0;transition-delay:calc(var(--r) * 26ms)}
+header.top .lk .ltc:first-child{transition:transform .45s cubic-bezier(.2,.8,.2,1) .2s,opacity .3s ease .25s}
+header.top.scrolled .lk .ltc:first-child{transform:scale(1.25);opacity:0;transition:transform .5s cubic-bezier(.65,0,.35,1) .18s,opacity .3s ease .42s}
+header.top .lk .mk{--mh:35px;position:absolute;left:0;top:50%;height:var(--mh);width:calc(var(--mh) * 1.52);transform:translateY(-50%);overflow:visible;pointer-events:none}
+header.top .lk .mk path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s cubic-bezier(.65,0,.35,1)}
+header.top .lk .mk path+path{transition-delay:.06s}
+header.top.scrolled .lk .mk path{stroke-dashoffset:0;transition:stroke-dashoffset .75s cubic-bezier(.65,0,.35,1) .26s}
+header.top.scrolled .lk .mk path+path{transition-delay:.36s}
+@media (max-width:760px){header.top.scrolled .lk span{font-size:26px}header.top .lk .mk{--mh:27px}}
+@media (max-width:420px){header.top.scrolled .lk span{font-size:22px}header.top .lk .mk{--mh:23px}}
+@media (max-width:350px){header.top .lk .mk path{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){header.top .lk .ltc,header.top.scrolled .lk .ltc,header.top .lk .ltc:first-child,header.top.scrolled .lk .ltc:first-child,header.top .lk .mk path,header.top.scrolled .lk .mk path{transition:opacity .3s ease,stroke-dashoffset .3s ease;transition-delay:0s}header.top.scrolled .lk .ltc,header.top.scrolled .lk .ltc:first-child{transform:none}}
 /* home: the Every Dot diagram on phones, a round ring with room for every label and the NovoTime tag below */
 @media (max-width:700px){.dots .stage{height:490px}.dots .nd span{width:92px}}
