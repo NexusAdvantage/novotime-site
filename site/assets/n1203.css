@@ -125,8 +125,8 @@ header.top.scrolled .lk span{font-size:31px}
 @media (prefers-reduced-motion:reduce){header.top,header.top .lk img,header.top .lk span{transition:none}}
 /* about: Novo in italic gold in What Our Name Means */
 .a-pair .sb p em{font-style:italic;font-weight:400;color:var(--gold-l)}
-/* about: Diana's headshot in color, shown whole at the photo's own proportions so nothing is cropped */
-.lp .dph{aspect-ratio:1320/1580;border:10px solid #002F5F;background:#EDEDED url("IMG_6224.jpeg") center/cover no-repeat;background-origin:padding-box;overflow:hidden}
+/* about: Diana's headshot in color, shown whole at the photo's own proportions, in a thin gold frame */
+.lp .dph{aspect-ratio:1320/1580;border:1.5px solid var(--gold);background:#EDEDED url("IMG_6224.jpeg") center/cover no-repeat;background-origin:padding-box;overflow:hidden}
 .lp .dph .fdp-in{display:none}
 /* services panel: lead the same size as the bullets, even spacing between bullets */
 .sp .lead{font-size:18px;line-height:1.7}
@@ -154,3 +154,16 @@ header.top.scrolled .lk .mk path+path{transition-delay:.36s}
 @media (prefers-reduced-motion:reduce){header.top .lk .ltc,header.top.scrolled .lk .ltc,header.top .lk .ltc:first-child,header.top.scrolled .lk .ltc:first-child,header.top .lk .mk path,header.top.scrolled .lk .mk path{transition:opacity .3s ease,stroke-dashoffset .3s ease;transition-delay:0s}header.top.scrolled .lk .ltc,header.top.scrolled .lk .ltc:first-child{transform:none}}
 /* home: the Every Dot diagram on phones, a round ring with room for every label and the NovoTime tag below */
 @media (max-width:700px){.dots .stage{height:490px}.dots .nd span{width:92px}}
+/* 12/5: What's Included a notch larger */
+.sp .spe{font-size:15px}
+@media (max-width:760px){.sp .spe{font-size:14px}}
+/* 12/5: Diana's name stays on one line under her photo */
+.a-story .lp .lsig .nm{white-space:nowrap;font-size:clamp(21px,1.75vw,28px)}
+/* 12/5: questions open with a chevron, like the rest of the site */
+.qa summary::before{display:none}
+.qa summary::after{right:10px;top:50%;width:10px;height:10px;background:none;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:translateY(-75%) rotate(45deg)}
+.qa[open] summary::after{transform:translateY(-25%) rotate(225deg)}
+/* 12/5: the closing call to action matches on every page */
+.cta,.sub .cta{padding:96px 0 90px}
+.cta h2,.sub .cta h2{margin-top:18px;font-size:clamp(34px,3.6vw,52px)}
+@media (max-width:760px){.cta,.sub .cta{padding:64px 0 60px}}
