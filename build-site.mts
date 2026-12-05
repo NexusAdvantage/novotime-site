@@ -74,7 +74,7 @@ const DESC = [
   'We consolidate reporting from your investment providers into one clear picture and handle the administrative details, documents, and deadlines.',
   'We coordinate with your attorneys throughout the year so tax and legal planning work in tandem. When a legal change is needed, we follow through to make sure it is carried out.',
   'Your documents are organized in a secure, centralized repository, and your logins in an encrypted password vault, keeping essential information within reach for you and those you authorize.',
-  'Your family decides what matters; we handle the work of acting on it, alongside your philanthropic, tax, legal, and investment advisors.',
+  'Your family decides what matters. We handle the coordination and execution, working alongside your philanthropic, tax, legal, and investment advisors.',
   'Financial education built around your family, at the pace and depth that suits each person.',
   'We coordinate your homes and travel with trusted professionals, vet vendors, and review invoices, so convenience never quietly becomes expensive.'];
 const SHORT = ['Books kept current all year and bills paid on time, with NovoTime as your family&rsquo;s controller.', 'Everything your CPA needs arrives complete, organized, and on time.',
@@ -100,7 +100,8 @@ ${DISC}<div class="bot">&copy; NovoTime LLC</div></div></footer><script src="${p
 `;
 }
 // 12/2: each page closes with its own line, so the bottom band is not the same everywhere
-const cta = (p = '', btn = 'Contact us', h = 'Let&rsquo;s make time for <em>what matters.</em>') => `<section class="cta"><div class="w"><h2 class="reveal">${h}</h2><a class="btn reveal" href="${p}contact.html">${btn}</a></div></section>`;
+// 12/5: every page ends on the same call to action, with its own line above it
+const cta = (p = '', eb = '', btn = 'Start a conversation', h = 'Let&rsquo;s make time<br>for <em>what matters.</em>') => `<section class="cta"><div class="w">${eb ? `<p class="eyebrow reveal">${eb}</p>` : ''}<h2 class="reveal">${h}</h2><a class="btn reveal" href="${p}contact.html">${btn}</a></div></section>`;
 const phead = (h1: string, lt = false, sub = '', v = '') => `<section class="phead${lt ? ' lt' : ''}${v ? ' ' + v : ''}"><canvas id="c" data-v="flow"${lt ? ' data-t="light"' : ''} aria-hidden="true"></canvas><div class="w"><h1>${h1}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div></section>`;
 const faq = (items: any[]) => items.map(q => `<details class="qa reveal"><summary>${E(q.q)}</summary><p>${E(q.a)}</p></details>`).join('');
 
@@ -109,7 +110,7 @@ const sitems = SV.map((s, k) => `<button type="button" class="sc reveal" id="${s
   `<div class="sp" id="p-${s.slug}" hidden><div class="spi"><p class="spe">What&rsquo;s Included</p><p class="lead">${s.desc}</p><ul>${s.items.map(t => `<li>${t}</li>`).join('')}</ul></div></div>`).join('');
 const sopen = `<script>(function(){var cs=[].slice.call(document.querySelectorAll('.sc'));function join(c){var p=document.getElementById('p-'+c.id),g=c.parentNode.getBoundingClientRect(),r=c.getBoundingClientRect();p.style.borderRadius=(r.left-g.left<4?'0':'6px')+' '+(g.right-r.right<4?'0':'6px')+' 6px 6px'}function show(c,go){cs.forEach(function(x){var on=x===c&&x.getAttribute('aria-expanded')!=='true';x.setAttribute('aria-expanded',on);x.classList.toggle('on',on);document.getElementById('p-'+x.id).hidden=!on;if(on)join(x)});if(go&&c)c.scrollIntoView({behavior:'smooth',block:'start'})}cs.forEach(function(c){c.addEventListener('click',function(){show(c);if(c.classList.contains('on'))history.replaceState(null,'','#'+c.id)})});function hash(){var c=document.getElementById(location.hash.slice(1));if(c&&c.classList.contains('sc')){cs.forEach(function(x){x.setAttribute('aria-expanded','false')});show(c,true)}}addEventListener('hashchange',hash);addEventListener('resize',function(){var c=document.querySelector('.sc.on');if(c)join(c)});if(location.hash)hash()})()</script>`;
 write('services.html', page('Our Services', 's', phead('Our Services', false, 'We begin with the services that matter most to you, and grow with you as your needs change.', 'flip') +
-  `<section class="slist"><div class="w"><div class="sg">${sitems}</div></div></section>${sopen}` + cta('', 'Contact us', 'Start with what <em>matters most</em> to you.'),
+  `<section class="slist"><div class="w"><div class="sg">${sitems}</div></div></section>${sopen}` + cta('', 'Support built around you starts here'),
   '', 'The nine services NovoTime provides to families, from financial administration to travel and property.'));
 // old service page addresses send visitors to their section of the services page
 mkdirSync(`${OUT}/services`, { recursive: true });
@@ -144,7 +145,7 @@ const ABOUT = {
     'You gain an advocate in your corner: a team that handles the complexities, brings the right people together, looks ahead, and follows through.'],
   name: ['<em>Novo</em> means new. While you can earn more money, you can never buy back time. NovoTime is about giving you new time, and the freedom to devote it to what matters most to you.',
     'Knowing a team is looking out for your interests is where peace of mind begins.'],
-  zeroes: 'We don’t measure a client by the zeroes. We ask one question: Can our team make a real, consistent, and lasting difference in your life?',
+  zeroes: 'We don’t measure you by the zeroes in your net worth. We ask one question: Can our team make a real, consistent, and lasting difference in your life?',
   quote: 'Bring us the problems everyone else doesn’t want to deal with. That’s where we do our best work.',
 };
 // Diana's LinkedIn profile, shown under her photo once the address is set
@@ -178,7 +179,7 @@ let t=0;function u(){t=0;const vh=innerHeight;if(q.length){const r=q[0].parentNo
 addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(u)},{passive:true});u()})()</script>`;
 const ribbon = '';
 write('about.html', page('About', 'a', aboutHero + story +
-  `<section class="vals"><div class="w"><h2 class="reveal">What <em>Guides Us</em></h2><div class="vlist">${vals}</div></div></section>` + closing + cta('', 'Start a conversation', 'Let&rsquo;s talk about <em>what matters</em> to you.') + aboutFx + ribbon + roleCss,
+  `<section class="vals"><div class="w"><h2 class="reveal">What <em>Guides Us</em></h2><div class="vlist">${vals}</div></div></section>` + closing + cta('', 'A team fully on your side starts here') + aboutFx + ribbon + roleCss,
   '', 'NovoTime is an independent team in Omaha that runs the day-to-day of your financial life and brings your advisors together.'));
 write('founder.html', '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=about.html"><link rel="canonical" href="about.html"><title>About | NovoTime</title></head><body><a href="about.html">About NovoTime</a></body></html>\n');
 
@@ -203,7 +204,7 @@ write('contact.html', page('Contact Us', 'c', phead('Let&rsquo;s start <em>a con
 let idx = wording(read('index.html')).replaceAll('href="founder.html"', 'href="about.html"')
   .replace('<h1>Your financial life,<br><em>brought together.</em></h1>', '<h1>Your financial life,<br><em>brought together</em><br>by one team, fully on your side.</h1>')
   .replace('One team with nothing to sell, so you have more time and peace of mind for what matters to you.', 'So you have more time and peace of mind for what matters most.')
-  .replace('Let&rsquo;s make room<br>for', 'Let&rsquo;s make time<br>for')
+  .replace('Let&rsquo;s make room<br>for', 'Let&rsquo;s make time<br>for').replace('<a class="btn reveal" href="contact.html">Contact us</a></div></section>', '<a class="btn reveal" href="contact.html">Start a conversation</a></div></section>')
   .replace('</title>', '</title><meta name="description" content="NovoTime is an independent family office in Omaha. One team that handles the financial administration, tax coordination and paperwork behind your family, with nothing to sell.">' + og('NovoTime | Independent by design. Personal by nature.', 'NovoTime is an independent family office in Omaha. One team that handles the financial administration, tax coordination and paperwork behind your family, with nothing to sell.'))
   .replace('<link rel="stylesheet" href="assets/site.css">', '<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/pages.css"><link rel="stylesheet" href="assets/n30.css"><style>.squares{max-width:none;column-gap:120px}</style>')
   .replace('family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope', 'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Manrope')
