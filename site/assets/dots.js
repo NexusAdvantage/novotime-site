@@ -32,14 +32,14 @@
     const m = Math.min(W, H), small = W < 700;
     rN = m * (small ? .24 : .25); rC = rN * (small ? .72 : .74);
     // phones: a true circle near the top, with the NovoTime tag below the bottom labels
-    if (small) { cy = W * .37 + 58; rN = W * .22; rC = rN * .72; }
+    if (small) { cy = W * .37 + 58; rN = W * .27; rC = rN * .66; }
     const rx = small ? W * .37 : W * .4, ry = small ? W * .37 : H * .38;
     home = names.map((_, k) => { const a = -Math.PI / 2 + Math.PI / N + k * 2 * Math.PI / N; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
     for (const c of [ring, halo]) { c.setAttribute('cx', cx); c.setAttribute('cy', cy); }
     ring.setAttribute('r', rN); halo.setAttribute('r', rN + 14);
     inner.setAttribute('cx', cx); inner.setAttribute('cy', cy); inner.setAttribute('r', rC);
-    const fs = 10.5, rt = rC + (rN - rC) / 2 - fs * .35, rb = rC + (rN - rC) / 2 + fs * .35;
-    words.style.fontSize = fs + 'px'; words.style.display = small ? 'none' : '';
+    const fs = small ? 7.6 : 10.5, rt = rC + (rN - rC) / 2 - fs * .35, rb = rC + (rN - rC) / 2 + fs * .35;
+    words.style.fontSize = fs + 'px'; words.style.letterSpacing = small ? '.06em' : ''; studs.forEach(c => c.style.display = small ? 'none' : '');
     arcT.setAttribute('d', `M${cx - rt} ${cy}A${rt} ${rt} 0 0 1 ${cx + rt} ${cy}`);
     arcB.setAttribute('d', `M${cx - rb} ${cy}A${rb} ${rb} 0 0 0 ${cx + rb} ${cy}`);
     const rs = (rC + rN) / 2;
