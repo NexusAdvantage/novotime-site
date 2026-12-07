@@ -189,11 +189,12 @@ const cform = `<section class="reach"><div class="w"><div class="rgrid2">
 <div class="dl"><span>Phone</span><a href="tel:+14022398086">402-239-8086</a></div>
 <div class="dl"><span>Email</span><a href="mailto:contact@novo-time.com">contact@novo-time.com</a></div>
 <div class="dl"><span>Office</span><p>9375 Burt St., Suite 202<br>Omaha, NE 68114</p></div></div>
-<form class="cf reveal" onsubmit="event.preventDefault();const f=this.elements,b=['Name: '+f.name.value,'Email: '+f.email.value,'Phone: '+f.phone.value,'',f.message.value].join('\\n');location.href='mailto:contact@novo-time.com?subject='+encodeURIComponent('Website inquiry from '+(f.name.value||'a visitor'))+'&body='+encodeURIComponent(b)"><h2>Send a Message</h2>
+<form class="cf reveal" id="contact-form" action="/api/lead" method="post"><h2>Send a Message</h2>
 <div class="two"><label>Name<input class="f" name="name" autocomplete="name" required></label><label>Email<input class="f" type="email" name="email" autocomplete="email" required></label></div>
 <label>Phone<input class="f" type="tel" name="phone" autocomplete="tel"></label>
 <label>How can we help?<textarea class="f" name="message" rows="4"></textarea></label>
-<button type="submit" class="btn">Send message</button></form>
+<input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="btn">Send message</button><p class="cf-status" role="status" aria-live="polite"></p></form>
 </div></div></section>`;
 const map = `<section class="map"><iframe title="NovoTime office on Burt St. in Omaha" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=9375+Burt+St+Suite+202,+Omaha,+NE+68114&z=15&output=embed"></iframe></section>`;
 write('contact.html', page('Contact Us', 'c', phead('Let&rsquo;s start <em>a conversation.</em>', false, '', 'short') + cform + map +
