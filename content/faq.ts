@@ -13,11 +13,11 @@ export const FAQ = [
   },
   {
     "q": "Do I Need a Certain Net Worth to Work With You?",
-    "a": "No. We meet you where you are. What matters to us is not the size of your balance sheet, but whether we can truly make a difference for you. Our clients often have limited time to manage their financial affairs, financial complexities they need help navigating, or a desire for a trusted team to handle the day-to-day. We coordinate your advisors, organize your accounts and properties, and handle the details that keep piling up, bringing structure, follow-through, and greater peace of mind."
+    "a": "No. We meet you where you are. What matters is not the size of your balance sheet, but whether we can make a real difference for you. Our clients often have limited time or complex finances to navigate, or simply want a trusted team to handle the day-to-day. We take care of the details that keep piling up, bringing structure, follow-through, and peace of mind."
   },
   {
     "q": "Do I Have to Sign a Long-Term Contract?",
-    "a": "No. We believe a lasting relationship should come from the value you experience, not a contractual obligation. When you have a team that truly sits on your side of the table, our hope is that you’ll choose to keep us there, for years to come and across generations."
+    "a": "No. We believe a lasting relationship should come from the value you experience, not a contractual obligation. When you have a team that truly sits on your side of the table, we hope you’ll choose to keep us there, for years to come and across generations."
   },
   {
     "q": "Will You Replace My Current Advisors?",
@@ -29,6 +29,6 @@ export const FAQ = [
   },
   {
     "q": "What Happens in Our First Meeting?",
-    "a": "You’ll meet the team, the people who would handle your work. It’s a confidential conversation about what’s working, what isn’t, and what matters most to you. We serve a small number of clients and build relationships for the long term, so the conversation goes both ways: you’re deciding whether we’re right for you, and we’re exploring whether our values align and whether we can make a meaningful difference in your life."
+    "a": "You’ll meet the people who would handle your work. It’s a confidential conversation about what’s working, what isn’t, and what matters most to you. We serve a small number of clients and build relationships for the long term, so the conversation goes both ways: you’re deciding whether we’re right for you, and we’re exploring whether our values align and how we can best support you."
   }
 ];
